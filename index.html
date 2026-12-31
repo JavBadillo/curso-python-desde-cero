@@ -1,0 +1,6606 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Python desde cero: 30 clases</title>
+<meta name="description" content="Curso gratis de Python en español para quien nunca ha programado: 30 clases de 2 horas con diagramas, videos, código y retos con solución.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15191d);--ink:light-dark(#17232e,#edf1f4);--sub:light-dark(#4b5b69,#aab7c2);--azul:light-dark(#2b5f8c,#24506f);--azul2:light-dark(#e6eff6,#20303d);--link:light-dark(#1f5583,#8fc4ec);--am:#ffd43b;--linea:light-dark(#cfdbe4,#36444f);--si:light-dark(#1d6b45,#7fd6a8);--no:light-dark(#a93226,#ff9d90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip;padding-bottom:132px}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3,h4,p,ul,ol{margin:0}h1{font-size:clamp(34px,6vw,50px);line-height:1.05;font-weight:800}h2{font-size:clamp(30px,5vw,42px);line-height:1.08;font-weight:800}h3{font-size:25px;line-height:1.2;font-weight:800}h4{font-size:18px;font-weight:800;margin-bottom:6px}
+p,li{max-width:68ch}a{color:var(--link)}code,pre{font-family:"JetBrains Mono",Consolas,monospace}pre{margin:0;overflow-x:auto}code{overflow-wrap:anywhere}code,pre,.tc,.va{font-variant-ligatures:none}
+button,.btn{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--azul);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.p{background:var(--am);border-color:var(--am);color:#17232e}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}html{scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--azul);color:#fff;padding-block:clamp(24px,4vw,44px) 20px}
+.ht{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:end;margin-bottom:12px}
+.ht p{color:#e3eef6}#av{font-weight:800;font-size:20px;color:var(--am)}
+#mapa{display:block;width:100%;height:220px}#mapa a{cursor:pointer}#mapa text{font-family:inherit}
+#mods:not(:empty){display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}#mods button{color:#fff;border-color:#8fb3d0;min-width:46px;padding:8px}#mods button[aria-pressed=true]{background:var(--am);border-color:var(--am);color:#17232e}#mods p{flex-basis:100%;font-weight:600;color:#fff}
+#mapa a:focus-visible{outline:none}#mapa a:focus-visible circle{stroke:#fff;stroke-width:5}
+</style>
+<header><div class="w"><div class="ht"><div><h1>Python desde cero</h1><p>30 clases de 2 horas. Elige un día en la serpiente.</p></div><p id="av" role="status">0 de 30 clases</p></div><div id="mods" role="group" aria-label="Módulos"></div><svg id="mapa" role="group" aria-label="Mapa de las clases"></svg></div></header>
+
+<style>
+#clase{padding-top:36px}.fe{font-weight:600;color:var(--sub)}.meta{font-size:20px;margin-top:10px}.nota{background:var(--am);color:#17232e;padding:12px 16px;border-radius:8px;margin-top:16px;max-width:none}
+.nec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 28px;margin:24px 0 8px;padding:18px 0;border-block:2px solid var(--linea)}.nec b{display:block}
+.paso{padding:36px 0;border-bottom:2px solid var(--linea)}.ph{display:grid;grid-template-columns:104px 1fr auto;gap:16px;align-items:start;margin-bottom:18px}
+.ti{background:var(--azul2);border-radius:8px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.25}.ti b{display:block;font-size:22px}
+.paso.act .ti{background:var(--am);color:#17232e}.ph p{color:var(--sub)}
+.ok{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}.ok input{width:26px;height:26px;accent-color:var(--azul)}
+.pc{display:grid;gap:22px}@media(min-width:820px){.pc{padding-left:120px}}@media(max-width:560px){.ph{grid-template-columns:84px 1fr}.ok{grid-column:1/-1}}
+.dib{background:var(--azul2);border-radius:12px;padding:20px;display:grid;gap:14px}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fl>div,.caja{background:var(--bg);border:2px solid var(--azul);border-radius:8px;padding:8px 14px;line-height:1.3}.fl b{display:block}.fl small,.caja small{font-size:14px;color:var(--sub)}.fl i{font-style:normal;font-size:26px;font-weight:800;color:var(--link)}
+.caj{display:flex;flex-wrap:wrap;gap:6px}.caja{text-align:center;min-width:58px;font-weight:600}.caja small{display:block;font-weight:400}.caja.x{border-style:dashed;opacity:.65}
+.si,.no{font-weight:800}.si{color:var(--si)}.no{color:var(--no)}
+.dib table{border-collapse:collapse;background:var(--bg);width:100%;max-width:560px}.dib td,.dib th{border:2px solid var(--linea);padding:8px 10px;text-align:center}
+.par{display:grid;grid-template-columns:minmax(90px,auto) 1fr;max-width:420px;gap:6px}.par div{padding:8px 12px;border-radius:8px;background:var(--bg);border:2px solid var(--azul)}.par div:nth-child(odd){background:var(--azul);color:#fff;font-weight:600}
+.tz{border:2px solid var(--azul);border-radius:12px;overflow:hidden}.tz>h4{background:var(--azul);color:#fff;margin:0;padding:10px 16px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}@media(min-width:900px){.tg{grid-template-columns:1.6fr 1fr}}.tc{background:#1b2229;color:#e8eef2;padding:12px 0;font:14px/1.6 "JetBrains Mono",Consolas,monospace;overflow-x:auto}.tc div{white-space:pre;padding:3px 14px;width:max-content;min-width:100%}.tc .on{background:var(--am);color:#17232e}.tc .on span{color:inherit!important}.tc u{text-decoration:none;opacity:.55;display:inline-block;width:2em}
+.te{padding:14px 16px;display:grid;gap:12px;align-content:start}.te h5{margin:0 0 4px;font-size:15px;color:var(--sub);font-weight:600}
+.va{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;min-height:46px}.va div{border:2px solid var(--azul);border-radius:8px;overflow:hidden;font:15px/1.4 "JetBrains Mono",monospace}.va span{display:inline-block;padding:4px 8px;overflow-wrap:anywhere}.va span:first-child{background:var(--azul);color:#fff}.va .n{border-color:var(--am);box-shadow:0 0 0 2px var(--am)}
+.sa{background:#1b2229;color:#e8eef2;border-radius:8px;padding:10px 12px;font-size:15px;white-space:pre-wrap;min-height:48px}
+.ex{max-width:none;min-height:80px;padding:12px 16px;border-top:2px solid var(--linea)}.ct{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 16px 14px}.ct input{flex:1 1 140px;height:44px;accent-color:var(--azul)}
+.vid{display:grid;gap:10px}.vid a{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:12px;border-radius:10px;background:var(--azul);color:#fff;text-decoration:none}.vid a.e{background:none;color:var(--ink);border:2px solid var(--linea)}.vid svg{width:76px;height:52px}.vid b{display:block;font-size:18px;line-height:1.25}
+.co{border-radius:10px;overflow:hidden;background:#1b2229;color:#e8eef2}.cb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:#2a343d;font-size:15px}.cb button{color:#fff;border-color:#8fa3b3}.co pre{padding:14px 16px;font-size:15px;line-height:1.6;max-height:520px;overflow:auto}
+.kw{color:#7cc4ff}.st{color:#ffe07a}.cm{color:#9fb0bd}.nu{color:#ffb38a}
+.li{padding-left:24px;display:grid;gap:8px}.er{border:2px solid var(--no);border-radius:10px;padding:14px 16px}.er code{font-weight:600;color:var(--no)}
+.rt{border:2px solid var(--linea);border-radius:12px;padding:18px;display:grid;gap:12px}details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--link)}details summary::before{content:"+";font-size:24px;width:28px}details[open] summary::before{content:"−"}
+.op{display:flex;flex-wrap:wrap;gap:10px}.op .b{background:var(--si);border-color:var(--si);color:var(--bg)}.op .m{border-color:var(--no);color:var(--no)}
+.ia pre{white-space:pre-wrap}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:28px 0}
+</style>
+<main class="w" id="clase"></main>
+
+<style>
+#reloj{position:fixed;inset:auto 0 0 0;background:var(--azul);color:#fff;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:5}
+.seg{display:flex;gap:3px;margin-bottom:8px}.seg i{height:10px;background:#ffffff40;border-radius:3px;overflow:hidden}.seg i b{display:block;height:100%;background:var(--am)}
+.rl{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.rl strong{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}.rl span{flex:1 1 150px;line-height:1.25}.rl button{border-color:#fff;color:#fff;padding:8px 14px}.rl button.p{border-color:var(--am);color:#17232e}
+@media(max-width:560px){.rl span{flex-basis:calc(100% - 110px)}.rl button{flex:1}}
+</style>
+<div id="reloj" role="region" aria-label="Temporizador de la clase"><div class="w"><div class="seg" id="seg"></div><div class="rl"><strong id="rt">10:00</strong><span id="rn">Repaso</span><button id="rp" class="p">Empezar</button><button id="rs">Terminé este paso</button></div></div></div>
+
+<script type="application/json" id="datos">[
+ {
+  "f": "Día 1",
+  "c": "print()",
+  "t": "Tu primer programa",
+  "tema": "Instalar Python y usar print()",
+  "nota": "La preparación de hoy se hace una sola vez. Si algo no te sale, ve los videos de instalación.",
+  "meta": "Preparas tu computadora y haces que muestre un mensaje.",
+  "np": {
+   "0": "Preparación"
+  },
+  "rep": "Hoy no hay repaso. Vas a instalar lo que usarás en todo el curso. Si ya tienes Python y VS Code, empieza en el punto 4.",
+  "prep": [
+   [
+    "Instala Python Install Manager, el instalador oficial para Windows. También está en Microsoft Store. En Mac, descarga el instalador desde la misma página.",
+    "Descargar Python",
+    "https://www.python.org/downloads/"
+   ],
+   [
+    "Abre la aplicación Terminal de Windows, escribe python y presiona Enter. Si todavía no tenías Python, se instala en ese momento. Cuando veas >>>, escribe exit() y presiona Enter."
+   ],
+   [
+    "Descarga e instala Visual Studio Code. Ahí vas a escribir tus programas.",
+    "Descargar VS Code",
+    "https://code.visualstudio.com/"
+   ],
+   [
+    "Abre VS Code, presiona Ctrl + Shift + X, busca Python e instala la extensión de Microsoft."
+   ],
+   [
+    "Crea en tu Escritorio una carpeta llamada python-curso. Ahí guardarás todos tus archivos."
+   ],
+   [
+    "Comprueba que todo quedó bien: en VS Code abre Terminal, New Terminal (Nueva terminal) y escribe python --version. Debe aparecer Python 3 y otros números."
+   ]
+  ],
+  "repv": [
+   {
+    "t": "Instalar Python en Windows con Python Install Manager",
+    "id": "U7kCMGgALfE",
+    "d": "8:29",
+    "c": "Apasoft Training"
+   },
+   {
+    "t": "Instalación de VS Code. Vídeo 2B",
+    "id": "dNjiVwpti38",
+    "d": "3:24",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "idea": "Un programa es una lista de instrucciones. Python las lee de arriba hacia abajo y hace exactamente lo que dicen, ni más ni menos.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Tú escribes",
+      "print(\"Hola\")"
+     ],
+     [
+      "Python",
+      "lee la línea"
+     ],
+     [
+      "Terminal",
+      "Hola"
+     ]
+    ]
+   ]
+  },
+  "demo": "print(\"Hola, mundo\")\nprint(\"Estoy aprendiendo Python\")\nprint(2 + 3)\n",
+  "ent": [],
+  "notas": {
+   "1": "print muestra en la terminal lo que está entre paréntesis.",
+   "2": "Python terminó la línea 1 y pasó a la siguiente.",
+   "3": "Sin comillas, Python hace la cuenta y muestra el resultado."
+  },
+  "vid": [
+   {
+    "t": "Primer programa con VS Code. Vídeo 2C",
+    "id": "C1FyeIAlwLk",
+    "d": "15:01",
+    "c": "Píldoras Informáticas"
+   },
+   {
+    "t": "Hola mundo en Python: tu primer programa",
+    "id": "lQy2urna3lA",
+    "d": "4:28",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "¿Qué es programar? Introducción a los algoritmos",
+    "id": "F_sYsMxXzkM",
+    "d": "9:21",
+    "c": "TodoCode"
+   }
+  ],
+  "doc": [
+   "Usar Python en Windows",
+   "https://docs.python.org/es/3/using/windows.html"
+  ],
+  "cop": [
+   [
+    "hola.py",
+    "print(\"Hola, mundo\")\nprint(\"Estoy aprendiendo Python\")\nprint(2 + 3)\n"
+   ]
+  ],
+  "cam": [
+   "Cambia Hola, mundo por un saludo con tu nombre.",
+   "Agrega una línea que muestre tu comida favorita.",
+   "Pon comillas alrededor de 2 + 3 y ejecuta. ¿Qué cambió?"
+  ],
+  "err": [
+   "La terminal dice que no reconoce python",
+   "Cierra VS Code y ábrelo otra vez. Si sigue igual, repite el punto 2 de la preparación."
+  ],
+  "ret": [
+   {
+    "a": "presentacion.py",
+    "q": "Muestra tu nombre, tu edad y tu ciudad, cada dato en su propia línea.",
+    "ej": "Ana\n18\nPuebla",
+    "p": "Usa un print por línea. Los textos llevan comillas y los números no las necesitan.",
+    "s": "print(\"Ana\")\nprint(18)\nprint(\"Puebla\")\n"
+   },
+   {
+    "a": "dibujo.py",
+    "q": "Dibuja un triángulo de asteriscos con 3 print.",
+    "ej": "  *\n ***\n*****",
+    "p": "Los espacios que pones dentro de las comillas también se muestran.",
+    "s": "print(\"  *\")\nprint(\" ***\")\nprint(\"*****\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "print(\"2 + 3\")",
+   [
+    "5",
+    "2 + 3",
+    "Un error"
+   ],
+   1,
+   "Está entre comillas, así que es texto. Python lo muestra tal cual, sin hacer la cuenta."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "Hola, mundo\n",
+    "v": {}
+   },
+   {
+    "n": 2,
+    "o": "Hola, mundo\nEstoy aprendiendo Python\n",
+    "v": {}
+   },
+   {
+    "n": 3,
+    "o": "Hola, mundo\nEstoy aprendiendo Python\n5\n",
+    "v": {}
+   }
+  ],
+  "min": [
+   30,
+   12,
+   21,
+   20,
+   10,
+   17,
+   10
+  ]
+ },
+ {
+  "f": "Día 2",
+  "c": "Comentarios",
+  "t": "Escribir para Python",
+  "tema": "Comillas, comentarios y primeros errores",
+  "meta": "Escribes varias líneas, dejas notas en tu código y lees tu primer error sin asustarte.",
+  "rep": "Abre la carpeta python-curso en VS Code y ejecuta hola.py con el botón ▶. Di en voz alta qué hace cada línea.",
+  "idea": "Python es estricto: cada comilla y cada paréntesis que abres se debe cerrar. Si falta algo, te dice en qué línea buscar.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "# una nota",
+      "para personas"
+     ],
+     [
+      "Python",
+      "la ignora"
+     ]
+    ],
+    [
+     [
+      "print(\"Hola\")",
+      "instrucción"
+     ],
+     [
+      "Python",
+      "la ejecuta"
+     ],
+     [
+      "Terminal",
+      "Hola"
+     ]
+    ],
+    [
+     [
+      "print(\"Hola\"",
+      "falta un paréntesis"
+     ],
+     [
+      "Python",
+      "se detiene"
+     ],
+     [
+      "Terminal",
+      "SyntaxError"
+     ]
+    ]
+   ]
+  },
+  "demo": "# Mi tarjeta de presentación\nprint(\"Ana\", 18, \"Puebla\")\nprint()\nprint('Estudio \"Python\"')  # comillas dentro del texto\nprint(\"Fin\")\n",
+  "ent": [],
+  "notas": {
+   "2": "La línea 1 empieza con #: es un comentario y Python se la saltó. Aquí, print muestra tres datos separados por comas.",
+   "3": "print() vacío deja una línea en blanco.",
+   "4": "Si el texto lleva comillas dobles adentro, enciérralo entre comillas simples.",
+   "5": "Es la última instrucción: el programa termina."
+  },
+  "vid": [
+   {
+    "t": "Salidas por pantalla (print) en Python",
+    "id": "aAFxJYOrRqo",
+    "d": "5:17",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [],
+  "doc": [
+   "Errores de sintaxis",
+   "https://docs.python.org/es/3/tutorial/errors.html#syntax-errors"
+  ],
+  "cop": [
+   [
+    "tarjeta.py",
+    "# Mi tarjeta de presentación\nprint(\"--------------------\")\nprint(\"Nombre:\", \"Ana\")\nprint(\"Edad:\", 18)\nprint(\"Ciudad:\", \"Puebla\")\nprint(\"--------------------\")\n"
+   ]
+  ],
+  "cam": [
+   "Pon tus propios datos.",
+   "Agrega un comentario arriba de los datos para explicar qué muestran.",
+   "Rompe el programa a propósito: quita una comilla, ejecuta y lee el error. Repítelo con un paréntesis. Luego déjalo como estaba."
+  ],
+  "err": [
+   "SyntaxError: unterminated string literal",
+   "Abriste un texto y no cerraste las comillas. Busca el número de línea que aparece en el error."
+  ],
+  "ret": [
+   {
+    "a": "receta.py",
+    "q": "Escribe una receta de 3 pasos. Pon un comentario al inicio y una línea en blanco después del título.",
+    "ej": "Quesadilla\n\n1. Calienta la tortilla\n2. Pon el queso\n3. Dobla y espera",
+    "p": "La línea en blanco se hace con print() vacío.",
+    "s": "# Receta rápida\nprint(\"Quesadilla\")\nprint()\nprint(\"1. Calienta la tortilla\")\nprint(\"2. Pon el queso\")\nprint(\"3. Dobla y espera\")\n"
+   },
+   {
+    "a": "arregla.py",
+    "q": "Este programa tiene 3 errores. Cópialo, ejecútalo y arréglalos uno por uno.",
+    "ej": "Lista de compras\nPan\nLeche",
+    "p": "Los errores aparecen de uno en uno. Busca una comilla, un paréntesis y una mayúscula.",
+    "s": "print(\"Lista de compras\")\nprint(\"Pan\")\nprint(\"Leche\")\n",
+    "c": "print(\"Lista de compras)\nPrint(\"Pan\")\nprint(\"Leche\"\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "# print(\"A\")\nprint(\"B\")",
+   [
+    "A",
+    "B",
+    "A y B"
+   ],
+   1,
+   "La primera línea empieza con #, así que es un comentario y no se ejecuta."
+  ],
+  "pasos": [
+   {
+    "n": 2,
+    "o": "Ana 18 Puebla\n",
+    "v": {}
+   },
+   {
+    "n": 3,
+    "o": "Ana 18 Puebla\n\n",
+    "v": {}
+   },
+   {
+    "n": 4,
+    "o": "Ana 18 Puebla\n\nEstudio \"Python\"\n",
+    "v": {}
+   },
+   {
+    "n": 5,
+    "o": "Ana 18 Puebla\n\nEstudio \"Python\"\nFin\n",
+    "v": {}
+   }
+  ],
+  "min": [
+   10,
+   15,
+   7,
+   33,
+   10,
+   35,
+   10
+  ]
+ },
+ {
+  "f": "Día 3",
+  "c": "Variables",
+  "t": "Darle nombre a los datos",
+  "tema": "Variables y tipos de datos",
+  "meta": "Guardas datos con un nombre y los usas cuando quieras.",
+  "rep": "Ejecuta arregla.py ya corregido. Contesta: ¿para qué sirve el símbolo #?",
+  "idea": "Una variable es una caja con nombre. Aquí, el signo = no quiere decir \"es igual\": quiere decir \"guarda esto en la caja\".",
+  "dib": {
+   "k": "pares",
+   "h": [
+    "Tipo",
+    "Ejemplo"
+   ],
+   "tt": "Los cuatro tipos que más vas a usar",
+   "r": [
+    [
+     "str",
+     "\"Ana\" (texto)"
+    ],
+    [
+     "int",
+     "18 (número entero)"
+    ],
+    [
+     "float",
+     "1.65 (número con decimales)"
+    ],
+    [
+     "bool",
+     "True o False (sí o no)"
+    ]
+   ]
+  },
+  "demo": "nombre = \"Ana\"\nedad = 18\nprint(nombre, edad)\nedad = 19\nprint(nombre, edad)\nprint(type(edad))\n",
+  "ent": [],
+  "notas": {
+   "1": "Guarda el texto Ana en la caja nombre.",
+   "2": "Los números van sin comillas.",
+   "3": "Sin comillas, print busca la variable y muestra lo que guarda.",
+   "4": "El valor nuevo reemplaza al anterior.",
+   "5": "Es la misma instrucción de la línea 3, pero ahora edad vale 19.",
+   "6": "type dice de qué tipo es el dato. int significa número entero."
+  },
+  "vid": [
+   {
+    "t": "Variables en Python: todo lo que tienes que saber",
+    "id": "IJckkwi9La4",
+    "d": "5:01",
+    "c": "Charly Cimino"
+   },
+   {
+    "t": "Tipos de datos en programación",
+    "id": "UUxSQ-rCeXs",
+    "d": "4:07",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Tipos, operadores y variables. Vídeo 4",
+    "id": "u4I9PqhqCo8",
+    "d": "21:27",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "doc": [
+   "Python como calculadora",
+   "https://docs.python.org/es/3/tutorial/introduction.html#using-python-as-a-calculator"
+  ],
+  "cop": [
+   [
+    "ficha.py",
+    "nombre = \"Ana\"\nedad = 18\naltura = 1.65\nestudia = True\n\nprint(\"Nombre:\", nombre)\nprint(\"Edad:\", edad)\nprint(\"Altura:\", altura)\nprint(\"¿Estudia?\", estudia)\n"
+   ]
+  ],
+  "cam": [
+   "Cambia los valores por los tuyos.",
+   "Agrega una variable ciudad y muéstrala.",
+   "Al final escribe print(type(altura)). Haz lo mismo con las otras variables."
+  ],
+  "err": [
+   "NameError: name 'nombr' is not defined",
+   "El nombre no coincide con el de la variable. También importan las mayúsculas: Edad y edad son cajas distintas."
+  ],
+  "ret": [
+   {
+    "a": "mascota.py",
+    "q": "Guarda en variables el nombre, la especie y la edad de una mascota. Después muéstralos.",
+    "ej": "Mascota: Toby\nEspecie: perro\nEdad: 4",
+    "p": "Primero las tres variables, después tres print.",
+    "s": "nombre = \"Toby\"\nespecie = \"perro\"\nedad = 4\nprint(\"Mascota:\", nombre)\nprint(\"Especie:\", especie)\nprint(\"Edad:\", edad)\n"
+   },
+   {
+    "a": "intercambio.py",
+    "q": "Guarda café en a y té en b. Intercambia lo que guardan sin volver a escribir los textos.",
+    "ej": "Antes: café té\nDespués: té café",
+    "p": "Si haces a = b, pierdes lo que había en a. Guárdalo antes en una tercera variable.",
+    "s": "a = \"café\"\nb = \"té\"\nprint(\"Antes:\", a, b)\nguardado = a\na = b\nb = guardado\nprint(\"Después:\", a, b)\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "x = 5\ny = x\nx = 8\nprint(y)",
+   [
+    "5",
+    "8",
+    "Un error"
+   ],
+   0,
+   "y guardó el 5 que tenía x en ese momento. Cambiar x después no cambia y."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "nombre": "\"Ana\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "nombre": "\"Ana\"",
+     "edad": "18"
+    }
+   },
+   {
+    "n": 3,
+    "o": "Ana 18\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "edad": "18"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Ana 18\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "edad": "19"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Ana 18\nAna 19\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "edad": "19"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Ana 18\nAna 19\n\u003cclass 'int'>\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "edad": "19"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   11,
+   30,
+   10,
+   34,
+   10
+  ]
+ },
+ {
+  "f": "Día 4",
+  "c": "Números",
+  "t": "Hacer cuentas",
+  "tema": "Números y operaciones",
+  "meta": "Usas Python como calculadora y guardas los resultados.",
+  "rep": "Ejecuta ficha.py. Sin ver el código, di de qué tipo es cada dato.",
+  "idea": "Python sigue el orden de las matemáticas: primero potencias, después multiplicaciones y divisiones, y al final sumas y restas. Lo que está entre paréntesis va antes que todo.",
+  "dib": {
+   "k": "pares",
+   "h": [
+    "Operador",
+    "Ejemplo"
+   ],
+   "tt": "Las siete operaciones",
+   "r": [
+    [
+     "+",
+     "7 + 2 da 9"
+    ],
+    [
+     "-",
+     "7 - 2 da 5"
+    ],
+    [
+     "*",
+     "7 * 2 da 14"
+    ],
+    [
+     "/",
+     "7 / 2 da 3.5"
+    ],
+    [
+     "//",
+     "7 // 2 da 3 (división sin decimales)"
+    ],
+    [
+     "%",
+     "7 % 2 da 1 (lo que sobra)"
+    ],
+    [
+     "**",
+     "7 ** 2 da 49 (potencia)"
+    ]
+   ]
+  },
+  "demo": "dulces = 17\npersonas = 5\ncada_uno = dulces // personas\nsobran = dulces % personas\nprint(\"A cada quien:\", cada_uno)\nprint(\"Sobran:\", sobran)\nprint(2 + 3 * 4)\nprint((2 + 3) * 4)\n",
+  "ent": [],
+  "notas": {
+   "1": "Hay 17 dulces para repartir.",
+   "2": "Entre 5 personas.",
+   "3": "// divide y quita los decimales: 3 dulces para cada una.",
+   "4": "% da lo que sobra de la división: 17 menos 15.",
+   "5": "Muestra el reparto.",
+   "6": "Muestra lo que quedó sin repartir.",
+   "7": "Primero 3 * 4 y después suma 2.",
+   "8": "Los paréntesis obligan a sumar primero."
+  },
+  "vid": [
+   {
+    "t": "Operadores aritméticos en Python",
+    "id": "uIYqLzM5yVM",
+    "d": "5:21",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Operadores aritméticos. Vídeo 6",
+    "id": "PMOWXusLr9g",
+    "d": "7:17",
+    "c": "Programación ATS"
+   }
+  ],
+  "doc": [
+   "Números",
+   "https://docs.python.org/es/3/tutorial/introduction.html#numbers"
+  ],
+  "cop": [
+   [
+    "compra.py",
+    "precio = 35\ncantidad = 4\ndescuento = 20\n\nsubtotal = precio * cantidad\ntotal = subtotal - descuento\nprint(\"Subtotal:\", subtotal)\nprint(\"Total:\", total)\n"
+   ]
+  ],
+  "cam": [
+   "Cambia el precio y la cantidad.",
+   "Agrega una variable envio con 50 y súmala al total.",
+   "Divide el total entre 3 personas. Prueba con / y con //. ¿Qué cambia?"
+  ],
+  "err": [
+   "ZeroDivisionError: division by zero",
+   "Dividiste entre 0. Revisa cuánto vale la variable que está después de /."
+  ],
+  "ret": [
+   {
+    "a": "minutos.py",
+    "q": "Una película dura 135 minutos. Muestra cuántas horas y cuántos minutos son.",
+    "ej": "Horas: 2\nMinutos: 15",
+    "p": "Una hora tiene 60 minutos. // da las horas completas y % da los minutos que sobran.",
+    "s": "duracion = 135\nhoras = duracion // 60\nminutos = duracion % 60\nprint(\"Horas:\", horas)\nprint(\"Minutos:\", minutos)\n"
+   },
+   {
+    "a": "promedio_tres.py",
+    "q": "Guarda tres calificaciones: 8, 9 y 7. Muestra el promedio.",
+    "ej": "Promedio: 8.0",
+    "p": "Suma primero, entre paréntesis, y después divide entre 3.",
+    "s": "a = 8\nb = 9\nc = 7\npromedio = (a + b + c) / 3\nprint(\"Promedio:\", promedio)\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "print(10 - 2 * 3)",
+   [
+    "24",
+    "4",
+    "Un error"
+   ],
+   1,
+   "Primero multiplica 2 * 3 y después resta: 10 - 6."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "dulces": "17"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "dulces": "17",
+     "personas": "5"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "dulces": "17",
+     "personas": "5",
+     "cada_uno": "3"
+    }
+   },
+   {
+    "n": 4,
+    "o": "",
+    "v": {
+     "dulces": "17",
+     "personas": "5",
+     "cada_uno": "3",
+     "sobran": "2"
+    }
+   },
+   {
+    "n": 5,
+    "o": "A cada quien: 3\n",
+    "v": {
+     "dulces": "17",
+     "personas": "5",
+     "cada_uno": "3",
+     "sobran": "2"
+    }
+   },
+   {
+    "n": 6,
+    "o": "A cada quien: 3\nSobran: 2\n",
+    "v": {
+     "dulces": "17",
+     "personas": "5",
+     "cada_uno": "3",
+     "sobran": "2"
+    }
+   },
+   {
+    "n": 7,
+    "o": "A cada quien: 3\nSobran: 2\n14\n",
+    "v": {
+     "dulces": "17",
+     "personas": "5",
+     "cada_uno": "3",
+     "sobran": "2"
+    }
+   },
+   {
+    "n": 8,
+    "o": "A cada quien: 3\nSobran: 2\n14\n20\n",
+    "v": {
+     "dulces": "17",
+     "personas": "5",
+     "cada_uno": "3",
+     "sobran": "2"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   7,
+   32,
+   10,
+   36,
+   10
+  ]
+ },
+ {
+  "f": "Día 5",
+  "c": "Textos",
+  "t": "Armar mensajes",
+  "tema": "Unir textos, medirlos y usar f",
+  "meta": "Combinas textos y variables en un mensaje bien escrito.",
+  "rep": "Ejecuta minutos.py y cámbialo para una película de 200 minutos. Contesta: ¿qué hace el operador %?",
+  "idea": "Con + unes textos, con len() cuentas sus caracteres y con una f antes de las comillas metes variables dentro del mensaje.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "\"sol\" + \"es\"",
+      "une"
+     ],
+     [
+      "Resultado",
+      "\"soles\""
+     ]
+    ],
+    [
+     [
+      "len(\"soles\")",
+      "cuenta"
+     ],
+     [
+      "Resultado",
+      "5"
+     ]
+    ],
+    [
+     [
+      "nombre",
+      "\"Ana\""
+     ],
+     [
+      "f\"Hola, {nombre}\"",
+      "cambia las llaves por el valor"
+     ],
+     [
+      "Resultado",
+      "\"Hola, Ana\""
+     ]
+    ]
+   ]
+  },
+  "demo": "nombre = \"Ana\"\napellido = \"Ruiz\"\ncompleto = nombre + \" \" + apellido\nletras = len(completo)\nprint(f\"{completo} tiene {letras} caracteres\")\nprint(\"-\" * letras)\n",
+  "ent": [],
+  "notas": {
+   "1": "Guarda el nombre.",
+   "2": "Guarda el apellido.",
+   "3": "+ une los textos. El espacio del centro también es un texto.",
+   "4": "len cuenta todos los caracteres, incluido el espacio.",
+   "5": "La f permite poner variables entre llaves { }.",
+   "6": "Multiplicar un texto lo repite: aquí, 8 veces."
+  },
+  "vid": [
+   {
+    "t": "Concatenar datos en Python",
+    "id": "-5QQp0W6kv4",
+    "d": "6:39",
+    "c": "Charly Cimino"
+   },
+   {
+    "t": "Textos con formato: concatenar más fácil",
+    "id": "lifEAki1Mqs",
+    "d": "6:11",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "f-string. Vídeo 41B",
+    "id": "viWo1TzDuCo",
+    "d": "10:53",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "doc": [
+   "Texto",
+   "https://docs.python.org/es/3/tutorial/introduction.html#text"
+  ],
+  "cop": [
+   [
+    "credencial.py",
+    "nombre = \"Ana\"\npuesto = \"Estudiante\"\nprecio = 49.5\n\ntitulo = f\"{nombre} - {puesto}\"\nprint(\"=\" * len(titulo))\nprint(titulo)\nprint(\"=\" * len(titulo))\nprint(f\"Tu credencial cuesta ${precio:.2f}\")\n"
+   ]
+  ],
+  "cam": [
+   "Pon tus datos. ¿Las líneas miden lo mismo que el título?",
+   "En la última línea, :.2f muestra 2 decimales. Prueba con :.1f y con :.3f.",
+   "Borra la f de la última línea, ejecuta y mira qué muestra. Luego regrésala."
+  ],
+  "err": [
+   "Aparecen las llaves { } en la terminal",
+   "Te faltó la f antes de las comillas. Sin ella, Python muestra el texto tal cual."
+  ],
+  "ret": [
+   {
+    "a": "factura.py",
+    "q": "Guarda un producto, su precio y una cantidad. Muestra el total en una sola frase.",
+    "ej": "3 x Cuaderno = $75.00",
+    "p": "Calcula el total en una variable y muéstralo con {total:.2f}.",
+    "s": "producto = \"Cuaderno\"\nprecio = 25\ncantidad = 3\ntotal = precio * cantidad\nprint(f\"{cantidad} x {producto} = ${total:.2f}\")\n"
+   },
+   {
+    "a": "marco.py",
+    "q": "Guarda una palabra y muéstrala dentro de un marco que se ajuste a su tamaño.",
+    "ej": "**********\n* Python *\n**********",
+    "p": "El marco mide len(palabra) + 4: dos asteriscos y dos espacios.",
+    "s": "palabra = \"Python\"\nlinea = \"*\" * (len(palabra) + 4)\nprint(linea)\nprint(f\"* {palabra} *\")\nprint(linea)\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "a = \"2\"\nprint(a * 3)",
+   [
+    "6",
+    "222",
+    "Un error"
+   ],
+   1,
+   "a es un texto porque lleva comillas. Multiplicarlo lo repite 3 veces."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "nombre": "\"Ana\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "nombre": "\"Ana\"",
+     "apellido": "\"Ruiz\""
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "nombre": "\"Ana\"",
+     "apellido": "\"Ruiz\"",
+     "completo": "\"Ana Ruiz\""
+    }
+   },
+   {
+    "n": 4,
+    "o": "",
+    "v": {
+     "nombre": "\"Ana\"",
+     "apellido": "\"Ruiz\"",
+     "completo": "\"Ana Ruiz\"",
+     "letras": "8"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Ana Ruiz tiene 8 caracteres\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "apellido": "\"Ruiz\"",
+     "completo": "\"Ana Ruiz\"",
+     "letras": "8"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Ana Ruiz tiene 8 caracteres\n--------\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "apellido": "\"Ruiz\"",
+     "completo": "\"Ana Ruiz\"",
+     "letras": "8"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   14,
+   30,
+   10,
+   31,
+   10
+  ]
+ },
+ {
+  "f": "Día 6",
+  "c": "input()",
+  "t": "Hablar con tu programa",
+  "tema": "input(), int() y textos con f",
+  "meta": "Tu programa hace preguntas y responde usando lo que escribes.",
+  "rep": "Ejecuta credencial.py. Después explica para qué sirve la f antes de las comillas.",
+  "idea": "Lo que escribes en el teclado siempre llega como texto. Para hacer cuentas, primero lo conviertes en número.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Escribes",
+      "Ana"
+     ],
+     [
+      "input()",
+      "lo recibe"
+     ],
+     [
+      "nombre",
+      "\"Ana\" (texto)"
+     ]
+    ],
+    [
+     [
+      "Escribes",
+      "18"
+     ],
+     [
+      "input()",
+      "\"18\" (texto)"
+     ],
+     [
+      "int()",
+      "lo convierte"
+     ],
+     [
+      "edad",
+      "18 (número)"
+     ]
+    ]
+   ]
+  },
+  "demo": "nombre = input(\"¿Cómo te llamas? \")\nedad = int(input(\"¿Cuántos años tienes? \"))\nfutura = edad + 10\nprint(f\"Hola, {nombre}. En 10 años tendrás {futura}.\")\n",
+  "ent": [
+   "Ana",
+   "18"
+  ],
+  "notas": {
+   "1": "El programa pregunta, espera y guarda la respuesta en nombre.",
+   "2": "Llega el texto \"18\" e int() lo convierte en el número 18.",
+   "3": "Python suma y guarda el resultado en futura.",
+   "4": "La f antes de las comillas permite poner variables entre llaves { }."
+  },
+  "vid": [
+   {
+    "t": "Entrada de datos en Python: la función input",
+    "id": "Wd3J3Jh0Nko",
+    "d": "7:03",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Ejercicio inicial 01, resuelto paso a paso",
+    "id": "VLn9qQBNiE0",
+    "d": "12:46",
+    "c": "Charly Cimino"
+   }
+  ],
+  "doc": [
+   "Entrada y salida",
+   "https://docs.python.org/es/3/tutorial/inputoutput.html"
+  ],
+  "cop": [
+   [
+    "edad.py",
+    "nombre = input(\"¿Cómo te llamas? \")\nedad = int(input(\"¿Cuántos años tienes? \"))\nfutura = edad + 10\nprint(f\"Hola, {nombre}. En 10 años tendrás {futura}.\")\n"
+   ]
+  ],
+  "cam": [
+   "Cambia el 10 por otro número.",
+   "Agrega una pregunta: ¿en qué ciudad vives? Muestra la respuesta.",
+   "Quita int( ) y su paréntesis, ejecuta y lee el error. Luego déjalo como estaba."
+  ],
+  "err": [
+   "TypeError: can only concatenate str (not \"int\") to str",
+   "Estás sumando texto con número. Te faltó int()."
+  ],
+  "ret": [
+   {
+    "a": "suma.py",
+    "q": "Pide dos números y muestra su suma.",
+    "ej": "Primer número: 4\nSegundo número: 9\nLa suma es 13",
+    "p": "Necesitas dos variables, cada una con int(input(...)).",
+    "s": "a = int(input(\"Primer número: \"))\nb = int(input(\"Segundo número: \"))\nprint(f\"La suma es {a + b}\")\n"
+   },
+   {
+    "a": "propina.py",
+    "q": "Pide el total de una cuenta, el porcentaje de propina y cuántas personas son. Muestra cuánto paga cada una.",
+    "ej": "Total de la cuenta: 450\nPropina (%): 10\nPersonas: 3\nCada persona paga $165.00",
+    "p": "Usa float() en lugar de int() para aceptar decimales. Dentro de la f, {pago:.2f} muestra 2 decimales.",
+    "s": "total = float(input(\"Total de la cuenta: \"))\nporcentaje = float(input(\"Propina (%): \"))\npersonas = int(input(\"Personas: \"))\npropina = total * porcentaje / 100\npago = (total + propina) / personas\nprint(f\"Cada persona paga ${pago:.2f}\")\n"
+   }
+  ],
+  "quiz": [
+   "Si escribes 5, ¿qué muestra este programa?",
+   "x = input(\"Número: \")\nprint(x + x)",
+   [
+    "10",
+    "55",
+    "Un error"
+   ],
+   1,
+   "Sin int(), x es el texto \"5\". Al sumar textos, Python los pega."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "¿Cómo te llamas? Ana\n",
+    "v": {
+     "nombre": "\"Ana\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "¿Cómo te llamas? Ana\n¿Cuántos años tienes? 18\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "edad": "18"
+    }
+   },
+   {
+    "n": 3,
+    "o": "¿Cómo te llamas? Ana\n¿Cuántos años tienes? 18\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "edad": "18",
+     "futura": "28"
+    }
+   },
+   {
+    "n": 4,
+    "o": "¿Cómo te llamas? Ana\n¿Cuántos años tienes? 18\nHola, Ana. En 10 años tendrás 28.\n",
+    "v": {
+     "nombre": "\"Ana\"",
+     "edad": "18",
+     "futura": "28"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   9,
+   30,
+   10,
+   36,
+   10
+  ]
+ },
+ {
+  "f": "Día 7",
+  "c": "True / False",
+  "t": "Verdadero o falso",
+  "tema": "True, False y comparaciones",
+  "meta": "Haces preguntas que Python contesta con True o False.",
+  "rep": "Ejecuta propina.py con otros números. Sin ver el código, contesta: ¿para qué sirve int()?",
+  "idea": "Comparar es hacer una pregunta. Un solo = guarda un valor. Dos == preguntan si los valores son iguales.",
+  "dib": {
+   "k": "pares",
+   "h": [
+    "Símbolo",
+    "Pregunta"
+   ],
+   "tt": "Las seis comparaciones",
+   "r": [
+    [
+     "==",
+     "¿son iguales?"
+    ],
+    [
+     "!=",
+     "¿son diferentes?"
+    ],
+    [
+     ">",
+     "¿es mayor?"
+    ],
+    [
+     "\u003c",
+     "¿es menor?"
+    ],
+    [
+     ">=",
+     "¿es mayor o igual?"
+    ],
+    [
+     "\u003c=",
+     "¿es menor o igual?"
+    ]
+   ]
+  },
+  "demo": "edad = int(input(\"Edad: \"))\nes_mayor = edad >= 18\nprint(\"¿Es mayor de edad?\", es_mayor)\nprint(\"¿Tiene justo 18?\", edad == 18)\nprint(\"¿Ana es igual a ana?\", \"Ana\" == \"ana\")\n",
+  "ent": [
+   "20"
+  ],
+  "notas": {
+   "1": "Guarda la edad como número.",
+   "2": "Python contesta la pregunta y guarda la respuesta: True.",
+   "3": "Muestra lo que guardó la variable.",
+   "4": "También puedes preguntar directamente dentro de print.",
+   "5": "Las mayúsculas cuentan: para Python son textos distintos."
+  },
+  "vid": [
+   {
+    "t": "Booleanos y operadores lógicos en Python",
+    "id": "iLXQTqcqGVo",
+    "d": "8:52",
+    "c": "Código Espinoza"
+   }
+  ],
+  "vext": [],
+  "doc": [
+   "Comparaciones",
+   "https://docs.python.org/es/3/library/stdtypes.html#comparisons"
+  ],
+  "cop": [
+   [
+    "comparar.py",
+    "a = int(input(\"Primer número: \"))\nb = int(input(\"Segundo número: \"))\n\nprint(\"¿Son iguales?\", a == b)\nprint(\"¿Son diferentes?\", a != b)\nprint(\"¿El primero es mayor?\", a > b)\nprint(\"¿El primero es menor?\", a \u003c b)\n"
+   ]
+  ],
+  "cam": [
+   "Pruébalo con 5 y 5, con 3 y 8, y con 8 y 3. Antes de ejecutar, adivina qué saldrá.",
+   "Agrega dos líneas más, con >= y con \u003c=.",
+   "Quita int( ) y su paréntesis en las dos líneas y compara 10 con 9. Como ahora son textos, Python los compara letra por letra. Luego déjalo como estaba."
+  ],
+  "err": [
+   "La comparación siempre da False",
+   "Tal vez comparas un texto con un número: \"18\" == 18 es False. Convierte el texto con int()."
+  ],
+  "ret": [
+   {
+    "a": "meta_ahorro.py",
+    "q": "Pide cuánto dinero tienes y cuánto cuesta algo. Muestra True si te alcanza.",
+    "ej": "Tengo: 500\nCuesta: 350\n¿Me alcanza? True",
+    "p": "Te alcanza si lo que tienes es mayor o igual que lo que cuesta.",
+    "s": "tengo = float(input(\"Tengo: \"))\ncuesta = float(input(\"Cuesta: \"))\nprint(\"¿Me alcanza?\", tengo >= cuesta)\n"
+   },
+   {
+    "a": "multiplo.py",
+    "q": "Pide un número y muestra True si se puede repartir entre 3 sin que sobre nada.",
+    "ej": "Número: 12\n¿Es múltiplo de 3? True",
+    "p": "numero % 3 da lo que sobra. Compáralo con 0 usando ==.",
+    "s": "numero = int(input(\"Número: \"))\nprint(\"¿Es múltiplo de 3?\", numero % 3 == 0)\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "x = 7\nprint(x != 7, x \u003c= 7)",
+   [
+    "True True",
+    "False True",
+    "False False"
+   ],
+   1,
+   "x sí vale 7, así que no es diferente. Y 7 es menor o igual que 7."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "Edad: 20\n",
+    "v": {
+     "edad": "20"
+    }
+   },
+   {
+    "n": 2,
+    "o": "Edad: 20\n",
+    "v": {
+     "edad": "20",
+     "es_mayor": "True"
+    }
+   },
+   {
+    "n": 3,
+    "o": "Edad: 20\n¿Es mayor de edad? True\n",
+    "v": {
+     "edad": "20",
+     "es_mayor": "True"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Edad: 20\n¿Es mayor de edad? True\n¿Tiene justo 18? False\n",
+    "v": {
+     "edad": "20",
+     "es_mayor": "True"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Edad: 20\n¿Es mayor de edad? True\n¿Tiene justo 18? False\n¿Ana es igual a ana? False\n",
+    "v": {
+     "edad": "20",
+     "es_mayor": "True"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   10,
+   32,
+   10,
+   33,
+   10
+  ]
+ },
+ {
+  "f": "Día 8",
+  "c": "if / else",
+  "t": "Tomar decisiones",
+  "tema": "if y else",
+  "meta": "Tu programa elige entre dos caminos.",
+  "rep": "Ejecuta comparar.py con 4 y 9. Contesta: ¿cuál es la diferencia entre = y ==?",
+  "idea": "El bloque del if se ejecuta solo si la condición es True. Si es False, se ejecuta el bloque del else. Los espacios al inicio dicen qué líneas pertenecen a cada bloque.",
+  "dib": {
+   "k": "decide",
+   "r": [
+    [
+     "edad >= 18",
+     "Puedes votar"
+    ]
+   ],
+   "e": "Todavía no"
+  },
+  "demo": "edad = int(input(\"Edad: \"))\nif edad >= 18:\n    print(\"Puedes votar\")\nelse:\n    print(\"Todavía no\")\n    print(f\"Te faltan {18 - edad} años\")\nprint(\"Fin del programa\")\n",
+  "ent": [
+   "15"
+  ],
+  "notas": {
+   "1": "Guarda el número que escribiste.",
+   "2": "Python hace la pregunta.",
+   "3": "Solo se ejecuta si la condición es True.",
+   "5": "La condición fue False, así que entra en else.",
+   "6": "Tiene los mismos espacios al inicio: también es parte del else.",
+   "7": "No tiene espacios al inicio: está fuera del if y siempre se ejecuta."
+  },
+  "vid": [
+   {
+    "t": "if en Python",
+    "id": "NxY0F_ScEFY",
+    "d": "8:41",
+    "c": "Charly Cimino"
+   },
+   {
+    "t": "if-else en Python",
+    "id": "0WklTRogPzo",
+    "d": "5:04",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Curso Python. Condicionales I. Vídeo 10",
+    "id": "iV-4F0jGWak",
+    "d": "22:57",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "doc": [
+   "La sentencia if",
+   "https://docs.python.org/es/3/tutorial/controlflow.html#if-statements"
+  ],
+  "cop": [
+   [
+    "votar.py",
+    "edad = int(input(\"Edad: \"))\nif edad >= 18:\n    print(\"Puedes votar\")\nelse:\n    print(\"Todavía no\")\n    print(f\"Te faltan {18 - edad} años\")\nprint(\"Fin del programa\")\n"
+   ]
+  ],
+  "cam": [
+   "Ejecútalo tres veces: con 15, con 18 y con 30.",
+   "Cambia >= por > y prueba con 18. ¿Qué cambió?",
+   "Quita los espacios al inicio de la línea 3, ejecuta y lee el error. Luego déjalos como estaban."
+  ],
+  "err": [
+   "IndentationError: expected an indented block",
+   "Falta el espacio al inicio de la línea de abajo del if. Presiona Tab una vez."
+  ],
+  "ret": [
+   {
+    "a": "par_impar.py",
+    "q": "Pide un número y di si es par o impar.",
+    "ej": "Número: 7\nEs impar",
+    "p": "El operador % da lo que sobra de una división. Si numero % 2 == 0, es par.",
+    "s": "numero = int(input(\"Número: \"))\nif numero % 2 == 0:\n    print(\"Es par\")\nelse:\n    print(\"Es impar\")\n"
+   },
+   {
+    "a": "envio.py",
+    "q": "Pide el total de una compra. Si es de $500 o más, el envío es gratis. Si no, cuesta $80. Muestra el envío y lo que se paga.",
+    "ej": "Total de la compra: 300\nEnvío: $80\nPagas: $380",
+    "p": "Guarda el costo en una variable envio dentro del if y del else. Los print van al final, sin espacios.",
+    "s": "total = int(input(\"Total de la compra: \"))\nif total >= 500:\n    envio = 0\nelse:\n    envio = 80\nprint(f\"Envío: ${envio}\")\nprint(f\"Pagas: ${total + envio}\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "n = 3\nif n > 5:\n    print(\"A\")\nprint(\"B\")",
+   [
+    "A",
+    "B",
+    "A y B"
+   ],
+   1,
+   "n > 5 es False, así que se salta A. B no tiene espacios al inicio: siempre se ejecuta."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "Edad: 15\n",
+    "v": {
+     "edad": "15"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "edad >= 18",
+     false
+    ],
+    "o": "Edad: 15\n",
+    "v": {
+     "edad": "15"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Edad: 15\nTodavía no\n",
+    "v": {
+     "edad": "15"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Edad: 15\nTodavía no\nTe faltan 3 años\n",
+    "v": {
+     "edad": "15"
+    }
+   },
+   {
+    "n": 7,
+    "o": "Edad: 15\nTodavía no\nTe faltan 3 años\nFin del programa\n",
+    "v": {
+     "edad": "15"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   15,
+   28,
+   10,
+   32,
+   10
+  ]
+ },
+ {
+  "f": "Día 9",
+  "c": "elif",
+  "t": "Más de dos caminos",
+  "tema": "elif",
+  "meta": "Tu programa elige entre varias opciones.",
+  "rep": "Ejecuta envio.py con 499, 500 y 501. Señala qué línea decide cuánto cuesta el envío.",
+  "idea": "Con elif agregas más preguntas. Python revisa de arriba hacia abajo y entra solo en la primera que sea True.",
+  "dib": {
+   "k": "decide",
+   "r": [
+    [
+     "calificacion >= 9",
+     "Excelente"
+    ],
+    [
+     "calificacion >= 6",
+     "Aprobaste"
+    ]
+   ],
+   "e": "Toca estudiar más"
+  },
+  "demo": "calificacion = int(input(\"Calificación (0 a 10): \"))\nif calificacion >= 9:\n    print(\"Excelente\")\nelif calificacion >= 6:\n    print(\"Aprobaste\")\nelse:\n    print(\"Toca estudiar más\")\nprint(\"Fin del programa\")\n",
+  "ent": [
+   "7"
+  ],
+  "notas": {
+   "1": "Guarda el número que escribiste.",
+   "2": "Primera pregunta.",
+   "3": "Solo se ejecuta si la primera condición es True.",
+   "4": "Se revisa solo porque la anterior fue False.",
+   "5": "Entró aquí, así que ya no revisa nada más.",
+   "7": "Solo se ejecuta si todas fueron False.",
+   "8": "No tiene espacios al inicio: está fuera del if y siempre se ejecuta."
+  },
+  "vid": [
+   {
+    "t": "elif en Python, para encadenar condiciones",
+    "id": "OpQzdLW5IgM",
+    "d": "5:31",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Condicionales II: else y elif. Vídeo 11",
+    "id": "cf7o4s9nFu8",
+    "d": "20:47",
+    "c": "Píldoras Informáticas"
+   },
+   {
+    "t": "Ejercicio de if-else 04, resuelto paso a paso",
+    "id": "wCRxY5WiAcs",
+    "d": "14:39",
+    "c": "Charly Cimino"
+   }
+  ],
+  "doc": [
+   "La sentencia if",
+   "https://docs.python.org/es/3/tutorial/controlflow.html#if-statements"
+  ],
+  "cop": [
+   [
+    "calificacion.py",
+    "calificacion = int(input(\"Calificación (0 a 10): \"))\nif calificacion >= 9:\n    print(\"Excelente\")\nelif calificacion >= 6:\n    print(\"Aprobaste\")\nelse:\n    print(\"Toca estudiar más\")\nprint(\"Fin del programa\")\n"
+   ]
+  ],
+  "cam": [
+   "Ejecútalo tres veces: con 10, con 6 y con 3.",
+   "Agrega otro elif para el 8 que diga Muy bien. ¿En qué lugar debe ir?",
+   "Borra los dos puntos : del if, ejecuta y lee el error. Luego déjalos como estaban."
+  ],
+  "err": [
+   "SyntaxError: expected ':'",
+   "Faltan los dos puntos al final del if, del elif o del else."
+  ],
+  "ret": [
+   {
+    "a": "clima.py",
+    "q": "Pide la temperatura. Menos de 15: Hace frío. De 15 a 27: Está agradable. Desde 28: Hace calor.",
+    "ej": "Temperatura: 30\nHace calor",
+    "p": "Primero pregunta si es menor de 15. Después, con elif, si es menor de 28.",
+    "s": "temperatura = int(input(\"Temperatura: \"))\nif temperatura \u003c 15:\n    print(\"Hace frío\")\nelif temperatura \u003c 28:\n    print(\"Está agradable\")\nelse:\n    print(\"Hace calor\")\n"
+   },
+   {
+    "a": "precio_boleto.py",
+    "q": "Pide la edad y muestra el precio: menores de 12 pagan $50, de 12 a 59 pagan $100 y desde 60 pagan $70.",
+    "ej": "Edad: 25\nTu boleto cuesta $100",
+    "p": "Primero revisa si es menor de 12. Después, con elif, si es menor de 60.",
+    "s": "edad = int(input(\"Edad: \"))\nif edad \u003c 12:\n    precio = 50\nelif edad \u003c 60:\n    precio = 100\nelse:\n    precio = 70\nprint(f\"Tu boleto cuesta ${precio}\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "n = 10\nif n > 5:\n    print(\"A\")\nelif n > 8:\n    print(\"B\")",
+   [
+    "A",
+    "B",
+    "A y B"
+   ],
+   0,
+   "Las dos condiciones son verdaderas, pero Python entra solo en la primera."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "Calificación (0 a 10): 7\n",
+    "v": {
+     "calificacion": "7"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "calificacion >= 9",
+     false
+    ],
+    "o": "Calificación (0 a 10): 7\n",
+    "v": {
+     "calificacion": "7"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "calificacion >= 6",
+     true
+    ],
+    "o": "Calificación (0 a 10): 7\n",
+    "v": {
+     "calificacion": "7"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Calificación (0 a 10): 7\nAprobaste\n",
+    "v": {
+     "calificacion": "7"
+    }
+   },
+   {
+    "n": 8,
+    "o": "Calificación (0 a 10): 7\nAprobaste\nFin del programa\n",
+    "v": {
+     "calificacion": "7"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   7,
+   30,
+   10,
+   38,
+   10
+  ]
+ },
+ {
+  "f": "Día 10",
+  "c": "and / or",
+  "t": "Combinar condiciones",
+  "tema": "and, or y not",
+  "nota": "Día ligero: el nivel 2 del reto es opcional.",
+  "meta": "Tu programa revisa varias condiciones al mismo tiempo.",
+  "rep": "Ejecuta precio_boleto.py con 11, 12, 59 y 60. Comprueba que cada precio sea correcto.",
+  "idea": "Con and se deben cumplir las dos. Con or basta una. not voltea el resultado.",
+  "dib": {
+   "k": "logica"
+  },
+  "demo": "edad = int(input(\"Edad: \"))\nboleto = input(\"¿Tienes boleto? (si/no): \")\nif edad >= 18 and boleto == \"si\":\n    print(\"Puedes entrar\")\nelif boleto != \"si\":\n    print(\"Te falta el boleto\")\nelse:\n    print(\"Solo mayores de edad\")\n",
+  "ent": [
+   "18",
+   "no"
+  ],
+  "notas": {
+   "1": "Guarda la edad como número.",
+   "2": "Guarda la respuesta como texto.",
+   "3": "and pide que las dos partes sean True. Aquí una es False.",
+   "4": "Solo se ejecuta si se cumplen las dos.",
+   "5": "!= significa \"es diferente de\".",
+   "6": "No tiene boleto, así que entra aquí.",
+   "8": "Queda para quien sí tiene boleto, pero es menor de edad."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Condicionales IV: and, or, in. Vídeo 13",
+    "id": "rDGsWYnQEJY",
+    "d": "23:11",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Operadores lógicos en Python",
+    "id": "C0w1PYYfYBA",
+    "d": "8:55",
+    "c": "Charly Cimino"
+   },
+   {
+    "t": "Condicionales III. Vídeo 12",
+    "id": "qxgEolsC6rg",
+    "d": "21:22",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "doc": [
+   "Operaciones and, or, not",
+   "https://docs.python.org/es/3/library/stdtypes.html#boolean-operations-and-or-not"
+  ],
+  "cop": [
+   [
+    "entrada.py",
+    "edad = int(input(\"Edad: \"))\nboleto = input(\"¿Tienes boleto? (si/no): \")\nif edad >= 18 and boleto == \"si\":\n    print(\"Puedes entrar\")\nelif boleto != \"si\":\n    print(\"Te falta el boleto\")\nelse:\n    print(\"Solo mayores de edad\")\n"
+   ]
+  ],
+  "cam": [
+   "Prueba 4 casos: 20 y si, 20 y no, 15 y si, 15 y no.",
+   "Cambia and por or. ¿Quién puede entrar ahora?",
+   "Regresa a and y agrega una tercera condición, por ejemplo: trae identificación."
+  ],
+  "err": [
+   "La condición nunca se cumple",
+   "Escribiste Si o SI y el programa busca si. Para Python son textos distintos. Usa input(...).lower() para pasar todo a minúsculas."
+  ],
+  "ret": [
+   {
+    "a": "calificacion_segura.py",
+    "q": "Mejora el programa de ayer: si la calificación es menor que 0 o mayor que 10, avisa que no es válida.",
+    "ej": "Calificación (0 a 10): 15\nEsa calificación no es válida",
+    "p": "La primera condición lleva or: calificacion \u003c 0 or calificacion > 10.",
+    "s": "calificacion = int(input(\"Calificación (0 a 10): \"))\nif calificacion \u003c 0 or calificacion > 10:\n    print(\"Esa calificación no es válida\")\nelif calificacion >= 6:\n    print(\"Aprobaste\")\nelse:\n    print(\"Toca estudiar más\")\n"
+   },
+   {
+    "a": "acceso.py",
+    "q": "Guarda en variables un usuario y un PIN inventados. Pide los dos y di si el acceso es correcto.",
+    "ej": "Usuario: admin\nPIN: 4321\nAcceso correcto",
+    "p": "Deja el PIN como texto, entre comillas. Usa and para revisar los dos.",
+    "s": "usuario_correcto = \"admin\"\npin_correcto = \"4321\"\nusuario = input(\"Usuario: \")\npin = input(\"PIN: \")\nif usuario == usuario_correcto and pin == pin_correcto:\n    print(\"Acceso correcto\")\nelse:\n    print(\"Usuario o PIN incorrecto\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "a = True\nb = False\nprint(a and b, a or b)",
+   [
+    "True True",
+    "False True",
+    "False False"
+   ],
+   1,
+   "and necesita las dos, por eso da False. A or le basta una, por eso da True."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "Edad: 18\n",
+    "v": {
+     "edad": "18"
+    }
+   },
+   {
+    "n": 2,
+    "o": "Edad: 18\n¿Tienes boleto? (si/no): no\n",
+    "v": {
+     "edad": "18",
+     "boleto": "\"no\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "edad >= 18 and boleto == 'si'",
+     false
+    ],
+    "o": "Edad: 18\n¿Tienes boleto? (si/no): no\n",
+    "v": {
+     "edad": "18",
+     "boleto": "\"no\""
+    }
+   },
+   {
+    "n": 5,
+    "c": [
+     "boleto != 'si'",
+     true
+    ],
+    "o": "Edad: 18\n¿Tienes boleto? (si/no): no\n",
+    "v": {
+     "edad": "18",
+     "boleto": "\"no\""
+    }
+   },
+   {
+    "n": 6,
+    "o": "Edad: 18\n¿Tienes boleto? (si/no): no\nTe falta el boleto\n",
+    "v": {
+     "edad": "18",
+     "boleto": "\"no\""
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   25,
+   20,
+   10,
+   30,
+   10
+  ]
+ },
+ {
+  "f": "Día 11",
+  "c": "random",
+  "t": "Números al azar",
+  "tema": "Usar módulos: random",
+  "nota": "Si en un video aparece algo que no conoces, como las listas, no te preocupes: lo verás más adelante.",
+  "meta": "Tu programa tira un dado y cada vez puede salir algo distinto.",
+  "rep": "Explica en voz alta la diferencia entre and y or. Después ejecuta calificacion_segura.py con -1, 10 y 11.",
+  "idea": "Un módulo es una caja de herramientas que ya viene con Python. Con import la abres, y con un punto eliges la herramienta.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "import random",
+      "abre la caja"
+     ],
+     [
+      "random.randint(1, 6)",
+      "elige del 1 al 6"
+     ],
+     [
+      "dado",
+      "4"
+     ]
+    ]
+   ]
+  },
+  "demo": "import random\n\ndado = random.randint(1, 6)\nprint(\"Salió:\", dado)\nif dado == 6:\n    print(\"¡Ganaste!\")\nelse:\n    print(\"Sigue intentando\")\n",
+  "ent": [],
+  "notas": {
+   "1": "Abre la caja de herramientas random.",
+   "3": "randint elige un número del 1 al 6, incluidos los dos. Aquí salió 4. En tu computadora puede salir otro.",
+   "4": "Muestra el número que salió.",
+   "5": "Revisa si salió 6.",
+   "6": "Solo se ejecuta si salió 6.",
+   "8": "No salió 6, así que entra en else."
+  },
+  "vid": [
+   {
+    "t": "El módulo random: números aleatorios",
+    "id": "ygNU_1yWfus",
+    "d": "10:01",
+    "c": "La Geekipedia De Ernesto"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Generar elementos y números aleatorios con random",
+    "id": "nLKjIKz6zSI",
+    "d": "6:17",
+    "c": "El Rincón del Hacker"
+   }
+  ],
+  "doc": [
+   "Módulo random",
+   "https://docs.python.org/es/3/library/random.html"
+  ],
+  "cop": [
+   [
+    "moneda.py",
+    "import random\n\neleccion = input(\"¿Cara o cruz? \").lower()\nnumero = random.randint(1, 2)\nif numero == 1:\n    salio = \"cara\"\nelse:\n    salio = \"cruz\"\n\nprint(\"Salió\", salio)\nif eleccion == salio:\n    print(\"¡Adivinaste!\")\nelse:\n    print(\"Esta vez no\")\n"
+   ]
+  ],
+  "cam": [
+   "Escribe CARA en mayúsculas. Funciona gracias a .lower(), que pasa el texto a minúsculas.",
+   "Haz que la moneda también pueda caer de canto: usa randint(1, 3) y agrega un elif.",
+   "Hay más módulos. Escribe import math al inicio y print(math.sqrt(81)) al final."
+  ],
+  "err": [
+   "AttributeError: module 'random' has no attribute 'randint'",
+   "Tu archivo se llama random.py y Python lo confunde con el módulo. Ponle otro nombre."
+  ],
+  "ret": [
+   {
+    "a": "dos_dados.py",
+    "q": "Tira dos dados y muestra los números y su suma. Si son iguales, avisa que salió un par.",
+    "ej": "Dados: 4 y 4\nSuma: 8\n¡Salió un par!",
+    "p": "Usa randint dos veces y guarda cada número en su propia variable.",
+    "s": "import random\n\na = random.randint(1, 6)\nb = random.randint(1, 6)\nprint(f\"Dados: {a} y {b}\")\nprint(f\"Suma: {a + b}\")\nif a == b:\n    print(\"¡Salió un par!\")\n"
+   },
+   {
+    "a": "suma_sorpresa.py",
+    "q": "Inventa una suma con dos números al azar del 1 al 10. Pide la respuesta y di si es correcta.",
+    "ej": "¿Cuánto es 7 + 5? 12\nCorrecto",
+    "p": "Dentro de input() también puedes usar un texto con f.",
+    "s": "import random\n\na = random.randint(1, 10)\nb = random.randint(1, 10)\nrespuesta = int(input(f\"¿Cuánto es {a} + {b}? \"))\nif respuesta == a + b:\n    print(\"Correcto\")\nelse:\n    print(f\"Era {a + b}\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué números pueden salir?",
+   "import random\nprint(random.randint(1, 3))",
+   [
+    "1 y 2",
+    "1, 2 y 3",
+    "0, 1, 2 y 3"
+   ],
+   1,
+   "randint incluye los dos extremos: el 1 y el 3."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {}
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "dado": "4"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Salió: 4\n",
+    "v": {
+     "dado": "4"
+    }
+   },
+   {
+    "n": 5,
+    "c": [
+     "dado == 6",
+     false
+    ],
+    "o": "Salió: 4\n",
+    "v": {
+     "dado": "4"
+    }
+   },
+   {
+    "n": 8,
+    "o": "Salió: 4\nSigue intentando\n",
+    "v": {
+     "dado": "4"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   12,
+   30,
+   10,
+   33,
+   10
+  ]
+ },
+ {
+  "f": "Día 12",
+  "c": "Proyecto 1",
+  "t": "Proyecto: piedra, papel o tijera",
+  "tema": "Todo lo anterior en un juego",
+  "nota": "Hoy no hay tema nuevo. Si el video usa algo que no conoces, sigue adelante: tu versión solo usa lo que ya viste.",
+  "meta": "Haces tu primer juego completo contra la computadora.",
+  "rep": "Juega 3 veces con moneda.py. Después señala qué línea elige el número al azar.",
+  "idea": "Antes de escribir código, divide el problema en pasos pequeños: pedir, elegir, comparar y avisar.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Tú",
+      "eliges"
+     ],
+     [
+      "Computadora",
+      "elige al azar"
+     ],
+     [
+      "Comparar",
+      "¿quién gana?"
+     ],
+     [
+      "Avisar",
+      "el resultado"
+     ]
+    ]
+   ],
+   "lista": [
+    "Piedra le gana a tijera",
+    "Papel le gana a piedra",
+    "Tijera le gana a papel"
+   ]
+  },
+  "demo": "tu = \"papel\"\ncompu = \"piedra\"\nif tu == compu:\n    print(\"Empate\")\nelif tu == \"piedra\" and compu == \"tijera\":\n    print(\"Ganaste\")\nelif tu == \"papel\" and compu == \"piedra\":\n    print(\"Ganaste\")\nelif tu == \"tijera\" and compu == \"papel\":\n    print(\"Ganaste\")\nelse:\n    print(\"Perdiste\")\n",
+  "ent": [],
+  "notas": {
+   "1": "Para verlo con calma, aquí ya está decidido qué eliges tú.",
+   "2": "Y qué elige la computadora.",
+   "3": "Primero revisa si eligieron lo mismo.",
+   "4": "Solo se ejecuta si son iguales.",
+   "5": "and pide que se cumplan las dos partes. Aquí tu no es piedra.",
+   "6": "Solo se ejecuta con piedra contra tijera.",
+   "7": "Aquí se cumplen las dos.",
+   "8": "Papel le gana a piedra.",
+   "9": "Ya no se revisa: Python entró antes.",
+   "10": "Solo se ejecuta con tijera contra papel.",
+   "12": "Queda para los casos en los que gana la computadora."
+  },
+  "vid": [
+   {
+    "t": "Piedra, papel o tijera con Python",
+    "id": "zv0hzS4ZFww",
+    "d": "12:17",
+    "c": "Aprende a Programar"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Juego piedra, papel o tijera con elif",
+    "id": "rfByCblDiYc",
+    "d": "2:55",
+    "c": "Byspel"
+   }
+  ],
+  "doc": [
+   "La sentencia if",
+   "https://docs.python.org/es/3/tutorial/controlflow.html#if-statements"
+  ],
+  "cop": [
+   [
+    "piedra_papel.py",
+    "import random\n\ntu = input(\"¿Piedra, papel o tijera? \").lower()\nnumero = random.randint(1, 3)\nif numero == 1:\n    compu = \"piedra\"\nelif numero == 2:\n    compu = \"papel\"\nelse:\n    compu = \"tijera\"\nprint(\"La computadora eligió\", compu)\n\nif tu == compu:\n    print(\"Empate\")\nelif tu == \"piedra\" and compu == \"tijera\":\n    print(\"Ganaste\")\nelif tu == \"papel\" and compu == \"piedra\":\n    print(\"Ganaste\")\nelif tu == \"tijera\" and compu == \"papel\":\n    print(\"Ganaste\")\nelse:\n    print(\"Perdiste\")\n"
+   ]
+  ],
+  "cam": [
+   "Juega 5 veces y anota quién gana.",
+   "Cambia los mensajes para que digan por qué: Ganaste, papel envuelve piedra.",
+   "Escribe lagarto. ¿Qué dice el juego? ¿Es justo? En el reto lo vas a arreglar."
+  ],
+  "err": [
+   "El juego dice Perdiste cuando no debería",
+   "Revisa que las palabras estén escritas igual en todo el programa: tijera y tijeras son textos distintos."
+  ],
+  "ret": [
+   {
+    "a": "piedra_validada.py",
+    "q": "Mejora tu juego: si la persona escribe otra cosa, avisa que no es válida y no digas quién ganó.",
+    "ej": "¿Piedra, papel o tijera? lagarto\nEsa opción no es válida",
+    "p": "Pon esa revisión en el primer if, con != y and. Lo demás pasa a ser elif.",
+    "s": "import random\n\ntu = input(\"¿Piedra, papel o tijera? \").lower()\nnumero = random.randint(1, 3)\nif numero == 1:\n    compu = \"piedra\"\nelif numero == 2:\n    compu = \"papel\"\nelse:\n    compu = \"tijera\"\n\nif tu != \"piedra\" and tu != \"papel\" and tu != \"tijera\":\n    print(\"Esa opción no es válida\")\nelif tu == compu:\n    print(f\"Empate: los dos eligieron {compu}\")\nelif tu == \"piedra\" and compu == \"tijera\":\n    print(\"Ganaste: piedra rompe tijera\")\nelif tu == \"papel\" and compu == \"piedra\":\n    print(\"Ganaste: papel envuelve piedra\")\nelif tu == \"tijera\" and compu == \"papel\":\n    print(\"Ganaste: tijera corta papel\")\nelse:\n    print(f\"Perdiste: la computadora eligió {compu}\")\n"
+   },
+   {
+    "a": "par_o_non.py",
+    "q": "Haz el juego de par o non. Eliges par o non y un número del 1 al 5. La computadora elige otro. Si la suma cumple lo que elegiste, ganas.",
+    "ej": "¿Par o non? par\nTu número (1 a 5): 3\nLa computadora eligió 5\nLa suma es 8: par\nGanaste",
+    "p": "Con % 2 sabes si la suma es par. Guarda la palabra par o non en una variable y compárala.",
+    "s": "import random\n\neleccion = input(\"¿Par o non? \").lower()\ntuyo = int(input(\"Tu número (1 a 5): \"))\ncompu = random.randint(1, 5)\nsuma = tuyo + compu\nif suma % 2 == 0:\n    resultado = \"par\"\nelse:\n    resultado = \"non\"\n\nprint(f\"La computadora eligió {compu}\")\nprint(f\"La suma es {suma}: {resultado}\")\nif eleccion == resultado:\n    print(\"Ganaste\")\nelse:\n    print(\"Perdiste\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "a = \"papel\"\nb = \"piedra\"\nif a == b:\n    print(\"X\")\nelif a == \"papel\" and b == \"tijera\":\n    print(\"Y\")\nelse:\n    print(\"Z\")",
+   [
+    "X",
+    "Y",
+    "Z"
+   ],
+   2,
+   "No son iguales y b no es tijera, así que llega al else."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "tu": "\"papel\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "tu": "\"papel\"",
+     "compu": "\"piedra\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "tu == compu",
+     false
+    ],
+    "o": "",
+    "v": {
+     "tu": "\"papel\"",
+     "compu": "\"piedra\""
+    }
+   },
+   {
+    "n": 5,
+    "c": [
+     "tu == 'piedra' and compu == 'tijera'",
+     false
+    ],
+    "o": "",
+    "v": {
+     "tu": "\"papel\"",
+     "compu": "\"piedra\""
+    }
+   },
+   {
+    "n": 7,
+    "c": [
+     "tu == 'papel' and compu == 'piedra'",
+     true
+    ],
+    "o": "",
+    "v": {
+     "tu": "\"papel\"",
+     "compu": "\"piedra\""
+    }
+   },
+   {
+    "n": 8,
+    "o": "Ganaste\n",
+    "v": {
+     "tu": "\"papel\"",
+     "compu": "\"piedra\""
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   14,
+   31,
+   10,
+   30,
+   10
+  ]
+ },
+ {
+  "f": "Día 13",
+  "c": "while",
+  "t": "Repetir mientras",
+  "tema": "while",
+  "meta": "Haces un juego que sigue preguntando hasta que adivinas.",
+  "rep": "Juega una partida de piedra_papel.py. Para jugar otra vez tienes que ejecutarlo de nuevo. Hoy aprendes a repetir sin hacer eso.",
+  "idea": "while repite un bloque mientras la condición sea True. Cuando cambia a False, el programa sigue adelante.",
+  "dib": {
+   "k": "ciclo",
+   "c": "intento != secreto",
+   "h": "Pedir otro número",
+   "s": "¡Adivinaste!"
+  },
+  "demo": "secreto = 7\nintento = 0\nwhile intento != secreto:\n    intento = int(input(\"Adivina (1 a 10): \"))\n    if intento \u003c secreto:\n        print(\"Más alto\")\n    elif intento > secreto:\n        print(\"Más bajo\")\nprint(\"¡Adivinaste!\")\n",
+  "ent": [
+   "4",
+   "9",
+   "7"
+  ],
+  "notas": {
+   "1": "El número que hay que adivinar.",
+   "2": "Empieza en 0 para que el ciclo pueda arrancar.",
+   "3": "Python regresa a esta línea en cada vuelta.",
+   "4": "intento cambia. Si nunca cambiara, el ciclo no terminaría.",
+   "5": "¿Se quedó corto?",
+   "6": "Da una pista y vuelve arriba.",
+   "7": "¿Se pasó?",
+   "8": "Da una pista y vuelve arriba.",
+   "9": "Está fuera del while: se ejecuta al terminar el ciclo."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Bucles IV: while. Vídeo 17",
+    "id": "UfUM6uzl5SM",
+    "d": "26:33",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Ciclo while en Python",
+    "id": "oDQJiRNzt98",
+    "d": "4:35",
+    "c": "Charly Cimino"
+   }
+  ],
+  "doc": [
+   "Primeros pasos con while",
+   "https://docs.python.org/es/3/tutorial/introduction.html#first-steps-towards-programming"
+  ],
+  "cop": [
+   [
+    "adivina.py",
+    "import random\n\nsecreto = random.randint(1, 20)\nintento = 0\nwhile intento != secreto:\n    intento = int(input(\"Adivina (1 a 20): \"))\n    if intento \u003c secreto:\n        print(\"Más alto\")\n    elif intento > secreto:\n        print(\"Más bajo\")\nprint(\"¡Adivinaste!\")\n"
+   ]
+  ],
+  "cam": [
+   "Cambia el rango a 1 a 100 en los dos lugares.",
+   "Antes del while, muestra un saludo y explica las reglas.",
+   "Para hacer pruebas, muestra el secreto al inicio con print. Cuando todo funcione, borra esa línea."
+  ],
+  "err": [
+   "El programa no termina nunca",
+   "Es un ciclo infinito: la variable de la condición no cambia. Haz clic en la terminal y presiona Ctrl + C para detenerlo."
+  ],
+  "ret": [
+   {
+    "a": "cuenta_regresiva.py",
+    "q": "Pide un número y cuenta hacia atrás hasta 1. Al final muestra ¡Despegue!",
+    "ej": "Empezar en: 3\n3\n2\n1\n¡Despegue!",
+    "p": "Mientras numero > 0: muéstralo y réstale 1.",
+    "s": "numero = int(input(\"Empezar en: \"))\nwhile numero > 0:\n    print(numero)\n    numero = numero - 1\nprint(\"¡Despegue!\")\n"
+   },
+   {
+    "a": "pin.py",
+    "q": "Guarda un PIN inventado y pídelo hasta que escriban el correcto.",
+    "ej": "PIN: 1111\nPIN incorrecto\nPIN: 4321\nAcceso correcto",
+    "p": "Empieza con pin = \"\" para que el ciclo pueda arrancar.",
+    "s": "pin_correcto = \"4321\"\npin = \"\"\nwhile pin != pin_correcto:\n    pin = input(\"PIN: \")\n    if pin != pin_correcto:\n        print(\"PIN incorrecto\")\nprint(\"Acceso correcto\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Cuántas veces aparece Hola?",
+   "n = 0\nwhile n \u003c 3:\n    print(\"Hola\")\n    n = n + 1",
+   [
+    "2",
+    "3",
+    "4"
+   ],
+   1,
+   "n vale 0, 1 y 2 en las vueltas. Cuando llega a 3, la condición es False."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "secreto": "7"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "secreto": "7",
+     "intento": "0"
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "intento != secreto",
+     true
+    ],
+    "o": "",
+    "v": {
+     "secreto": "7",
+     "intento": "0"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Adivina (1 a 10): 4\n",
+    "v": {
+     "secreto": "7",
+     "intento": "4"
+    }
+   },
+   {
+    "n": 5,
+    "c": [
+     "intento \u003c secreto",
+     true
+    ],
+    "o": "Adivina (1 a 10): 4\n",
+    "v": {
+     "secreto": "7",
+     "intento": "4"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Adivina (1 a 10): 4\nMás alto\n",
+    "v": {
+     "secreto": "7",
+     "intento": "4"
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "intento != secreto",
+     true
+    ],
+    "o": "Adivina (1 a 10): 4\nMás alto\n",
+    "v": {
+     "secreto": "7",
+     "intento": "4"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\n",
+    "v": {
+     "secreto": "7",
+     "intento": "9"
+    }
+   },
+   {
+    "n": 5,
+    "c": [
+     "intento \u003c secreto",
+     false
+    ],
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\n",
+    "v": {
+     "secreto": "7",
+     "intento": "9"
+    }
+   },
+   {
+    "n": 7,
+    "c": [
+     "intento > secreto",
+     true
+    ],
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\n",
+    "v": {
+     "secreto": "7",
+     "intento": "9"
+    }
+   },
+   {
+    "n": 8,
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\nMás bajo\n",
+    "v": {
+     "secreto": "7",
+     "intento": "9"
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "intento != secreto",
+     true
+    ],
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\nMás bajo\n",
+    "v": {
+     "secreto": "7",
+     "intento": "9"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\nMás bajo\nAdivina (1 a 10): 7\n",
+    "v": {
+     "secreto": "7",
+     "intento": "7"
+    }
+   },
+   {
+    "n": 5,
+    "c": [
+     "intento \u003c secreto",
+     false
+    ],
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\nMás bajo\nAdivina (1 a 10): 7\n",
+    "v": {
+     "secreto": "7",
+     "intento": "7"
+    }
+   },
+   {
+    "n": 7,
+    "c": [
+     "intento > secreto",
+     false
+    ],
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\nMás bajo\nAdivina (1 a 10): 7\n",
+    "v": {
+     "secreto": "7",
+     "intento": "7"
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "intento != secreto",
+     false
+    ],
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\nMás bajo\nAdivina (1 a 10): 7\n",
+    "v": {
+     "secreto": "7",
+     "intento": "7"
+    }
+   },
+   {
+    "n": 9,
+    "o": "Adivina (1 a 10): 4\nMás alto\nAdivina (1 a 10): 9\nMás bajo\nAdivina (1 a 10): 7\n¡Adivinaste!\n",
+    "v": {
+     "secreto": "7",
+     "intento": "7"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   28,
+   20,
+   10,
+   27,
+   10
+  ]
+ },
+ {
+  "f": "Día 14",
+  "c": "Contadores",
+  "t": "Llevar la cuenta",
+  "tema": "Contadores y acumuladores",
+  "meta": "Tu programa cuenta y suma lo que pasa en cada vuelta.",
+  "rep": "Juega una partida de adivina.py. Señala en el código qué línea hace que el ciclo termine.",
+  "idea": "Un contador suma 1 en cada vuelta. Un acumulador suma el valor que llega. Los dos empiezan en 0, antes del ciclo.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "contador",
+      "0"
+     ],
+     [
+      "+ 1",
+      "1"
+     ],
+     [
+      "+ 1",
+      "2"
+     ],
+     [
+      "+ 1",
+      "3"
+     ]
+    ],
+    [
+     [
+      "total",
+      "0"
+     ],
+     [
+      "+ 50",
+      "50"
+     ],
+     [
+      "+ 20",
+      "70"
+     ],
+     [
+      "+ 10",
+      "80"
+     ]
+    ]
+   ]
+  },
+  "demo": "total = 0\ncontador = 0\nwhile contador \u003c 3:\n    precio = int(input(\"Precio: \"))\n    total += precio\n    contador += 1\nprint(f\"{contador} productos: ${total}\")\n",
+  "ent": [
+   "50",
+   "20",
+   "10"
+  ],
+  "notas": {
+   "1": "El acumulador empieza en 0.",
+   "2": "El contador también.",
+   "3": "Repite hasta tener 3 productos.",
+   "4": "En cada vuelta llega un precio distinto.",
+   "5": "Es la forma corta de total = total + precio.",
+   "6": "Suma 1. Sin esta línea, el ciclo no terminaría.",
+   "7": "Al salir del ciclo, las dos variables tienen el resultado final."
+  },
+  "vid": [
+   {
+    "t": "Ciclos por contador en Python",
+    "id": "8_MCmU3OhIg",
+    "d": "8:17",
+    "c": "Charly Cimino"
+   },
+   {
+    "t": "Sumatorias y promedios en Python",
+    "id": "DvrPwKMVFWo",
+    "d": "7:07",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Ejercicio de while 11, resuelto paso a paso",
+    "id": "2vaG8qPETsI",
+    "d": "18:19",
+    "c": "Charly Cimino"
+   }
+  ],
+  "doc": [
+   "Primeros pasos hacia la programación",
+   "https://docs.python.org/es/3/tutorial/introduction.html#first-steps-towards-programming"
+  ],
+  "cop": [
+   [
+    "caja.py",
+    "total = 0\nproductos = 0\nprecio = 1\nwhile precio != 0:\n    precio = float(input(\"Precio (0 para terminar): \"))\n    if precio != 0:\n        total += precio\n        productos += 1\n\nprint(f\"Productos: {productos}\")\nprint(f\"Total: ${total:.2f}\")\n"
+   ]
+  ],
+  "cam": [
+   "Al final, muestra el promedio por producto: total / productos.",
+   "Escribe 0 desde el principio. El promedio da error porque divides entre 0. Evítalo con un if.",
+   "Abre adivina.py y agrégale un contador de intentos."
+  ],
+  "err": [
+   "El total siempre sale mal",
+   "Tal vez pusiste total = 0 dentro del ciclo, y vuelve a empezar en cada vuelta. Va antes del while."
+  ],
+  "ret": [
+   {
+    "a": "alcancia.py",
+    "q": "Pide cantidades de dinero y súmalas. Cuando escribas 0, termina y muestra el total.",
+    "ej": "Cantidad (0 para salir): 50\nCantidad (0 para salir): 20\nCantidad (0 para salir): 0\nAhorraste $70",
+    "p": "Necesitas dos variables: total empieza en 0 y cantidad en cualquier número que no sea 0.",
+    "s": "total = 0\ncantidad = 1\nwhile cantidad != 0:\n    cantidad = int(input(\"Cantidad (0 para salir): \"))\n    total = total + cantidad\nprint(f\"Ahorraste ${total}\")\n"
+   },
+   {
+    "a": "hasta_seis.py",
+    "q": "Tira un dado hasta que salga 6. Muestra cada número y cuántas tiradas hicieron falta.",
+    "ej": "3\n5\n6\nTiradas: 3",
+    "p": "Empieza con dado = 0 y tiradas = 0. Repite mientras dado != 6.",
+    "s": "import random\n\ndado = 0\ntiradas = 0\nwhile dado != 6:\n    dado = random.randint(1, 6)\n    tiradas += 1\n    print(dado)\nprint(f\"Tiradas: {tiradas}\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "s = 0\nn = 1\nwhile n \u003c= 3:\n    s += n\n    n += 1\nprint(s)",
+   [
+    "3",
+    "6",
+    "10"
+   ],
+   1,
+   "s acumula los valores de n: 1 + 2 + 3."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "total": "0"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "total": "0",
+     "contador": "0"
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "contador \u003c 3",
+     true
+    ],
+    "o": "",
+    "v": {
+     "total": "0",
+     "contador": "0"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Precio: 50\n",
+    "v": {
+     "total": "0",
+     "contador": "0",
+     "precio": "50"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Precio: 50\n",
+    "v": {
+     "total": "50",
+     "contador": "0",
+     "precio": "50"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Precio: 50\n",
+    "v": {
+     "total": "50",
+     "contador": "1",
+     "precio": "50"
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "contador \u003c 3",
+     true
+    ],
+    "o": "Precio: 50\n",
+    "v": {
+     "total": "50",
+     "contador": "1",
+     "precio": "50"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Precio: 50\nPrecio: 20\n",
+    "v": {
+     "total": "50",
+     "contador": "1",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Precio: 50\nPrecio: 20\n",
+    "v": {
+     "total": "70",
+     "contador": "1",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Precio: 50\nPrecio: 20\n",
+    "v": {
+     "total": "70",
+     "contador": "2",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "contador \u003c 3",
+     true
+    ],
+    "o": "Precio: 50\nPrecio: 20\n",
+    "v": {
+     "total": "70",
+     "contador": "2",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Precio: 50\nPrecio: 20\nPrecio: 10\n",
+    "v": {
+     "total": "70",
+     "contador": "2",
+     "precio": "10"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Precio: 50\nPrecio: 20\nPrecio: 10\n",
+    "v": {
+     "total": "80",
+     "contador": "2",
+     "precio": "10"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Precio: 50\nPrecio: 20\nPrecio: 10\n",
+    "v": {
+     "total": "80",
+     "contador": "3",
+     "precio": "10"
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "contador \u003c 3",
+     false
+    ],
+    "o": "Precio: 50\nPrecio: 20\nPrecio: 10\n",
+    "v": {
+     "total": "80",
+     "contador": "3",
+     "precio": "10"
+    }
+   },
+   {
+    "n": 7,
+    "o": "Precio: 50\nPrecio: 20\nPrecio: 10\n3 productos: $80\n",
+    "v": {
+     "total": "80",
+     "contador": "3",
+     "precio": "10"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   17,
+   28,
+   10,
+   30,
+   10
+  ]
+ },
+ {
+  "f": "Día 15",
+  "c": "for",
+  "t": "Repetir un número exacto",
+  "tema": "for y range()",
+  "meta": "Haces tablas de multiplicar sin escribir cada línea.",
+  "rep": "Ejecuta caja.py con 3 precios. Contesta: ¿en qué se diferencian un contador y un acumulador?",
+  "idea": "for toma los elementos uno por uno. range(1, 6) da del 1 al 5: el último número no se incluye.",
+  "dib": {
+   "k": "cajas",
+   "tt": "range(1, 6)",
+   "r": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "x": "6",
+   "pie": "i toma cada valor, de izquierda a derecha. El 6 marca el final y no entra."
+  },
+  "demo": "numero = 3\nfor i in range(1, 6):\n    resultado = numero * i\n    print(f\"{numero} x {i} = {resultado}\")\nprint(\"Listo\")\n",
+  "ent": [],
+  "notas": {
+   "1": "La tabla que vamos a mostrar.",
+   "2": "i toma el siguiente número de la lista.",
+   "3": "Multiplica con el valor actual de i.",
+   "4": "Muestra una línea de la tabla.",
+   "5": "Ya no quedan números: termina el for."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Bucles I: for. Vídeo 14",
+    "id": "GQGhU1526Oo",
+    "d": "18:18",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Ciclo for en Python",
+    "id": "amvjXm_Z-dg",
+    "d": "7:56",
+    "c": "Charly Cimino"
+   },
+   {
+    "t": "Bucles II: for. Vídeo 15",
+    "id": "D416qOEDrhI",
+    "d": "21:06",
+    "c": "Píldoras Informáticas"
+   },
+   {
+    "t": "Bucles III: for. Vídeo 16",
+    "id": "KFz-mXB7qVI",
+    "d": "10:46",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "doc": [
+   "for y range()",
+   "https://docs.python.org/es/3/tutorial/controlflow.html#for-statements"
+  ],
+  "cop": [
+   [
+    "tabla.py",
+    "numero = int(input(\"¿Qué tabla quieres? \"))\nfor i in range(1, 11):\n    resultado = numero * i\n    print(f\"{numero} x {i} = {resultado}\")\n"
+   ]
+  ],
+  "cam": [
+   "Haz que la tabla llegue hasta el 15.",
+   "Prueba range(0, 21, 2). El tercer número es de cuánto en cuánto avanza.",
+   "Muestra las tablas del 1 al 3 con un for dentro de otro for."
+  ],
+  "err": [
+   "Falta el último número",
+   "range(1, 10) llega al 9. Escribe siempre uno más: range(1, 11) llega al 10."
+  ],
+  "ret": [
+   {
+    "a": "suma_100.py",
+    "q": "Suma todos los números del 1 al 100 y muestra el total.",
+    "ej": "El total es 5050",
+    "p": "Empieza con total = 0 y súmale i en cada vuelta.",
+    "s": "total = 0\nfor i in range(1, 101):\n    total = total + i\nprint(f\"El total es {total}\")\n"
+   },
+   {
+    "a": "escalera.py",
+    "q": "Pide una altura y dibuja una escalera de asteriscos.",
+    "ej": "Altura: 4\n*\n**\n***\n****",
+    "p": "En Python puedes multiplicar texto: \"*\" * 3 da ***.",
+    "s": "altura = int(input(\"Altura: \"))\nfor i in range(1, altura + 1):\n    print(\"*\" * i)\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué números muestra este programa?",
+   "for i in range(2, 5):\n    print(i)",
+   [
+    "2, 3, 4",
+    "2, 3, 4, 5",
+    "3, 4, 5"
+   ],
+   0,
+   "Empieza en 2 y se detiene antes del 5."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "numero": "3"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "numero": "3",
+     "i": "1"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "numero": "3",
+     "i": "1",
+     "resultado": "3"
+    }
+   },
+   {
+    "n": 4,
+    "o": "3 x 1 = 3\n",
+    "v": {
+     "numero": "3",
+     "i": "1",
+     "resultado": "3"
+    }
+   },
+   {
+    "n": 2,
+    "o": "3 x 1 = 3\n",
+    "v": {
+     "numero": "3",
+     "i": "2",
+     "resultado": "3"
+    }
+   },
+   {
+    "n": 3,
+    "o": "3 x 1 = 3\n",
+    "v": {
+     "numero": "3",
+     "i": "2",
+     "resultado": "6"
+    }
+   },
+   {
+    "n": 4,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n",
+    "v": {
+     "numero": "3",
+     "i": "2",
+     "resultado": "6"
+    }
+   },
+   {
+    "n": 2,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n",
+    "v": {
+     "numero": "3",
+     "i": "3",
+     "resultado": "6"
+    }
+   },
+   {
+    "n": 3,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n",
+    "v": {
+     "numero": "3",
+     "i": "3",
+     "resultado": "9"
+    }
+   },
+   {
+    "n": 4,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n",
+    "v": {
+     "numero": "3",
+     "i": "3",
+     "resultado": "9"
+    }
+   },
+   {
+    "n": 2,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n",
+    "v": {
+     "numero": "3",
+     "i": "4",
+     "resultado": "9"
+    }
+   },
+   {
+    "n": 3,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n",
+    "v": {
+     "numero": "3",
+     "i": "4",
+     "resultado": "12"
+    }
+   },
+   {
+    "n": 4,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n",
+    "v": {
+     "numero": "3",
+     "i": "4",
+     "resultado": "12"
+    }
+   },
+   {
+    "n": 2,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n",
+    "v": {
+     "numero": "3",
+     "i": "5",
+     "resultado": "12"
+    }
+   },
+   {
+    "n": 3,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n",
+    "v": {
+     "numero": "3",
+     "i": "5",
+     "resultado": "15"
+    }
+   },
+   {
+    "n": 4,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n",
+    "v": {
+     "numero": "3",
+     "i": "5",
+     "resultado": "15"
+    }
+   },
+   {
+    "n": 2,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n",
+    "v": {
+     "numero": "3",
+     "i": "5",
+     "resultado": "15"
+    }
+   },
+   {
+    "n": 5,
+    "o": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\nListo\n",
+    "v": {
+     "numero": "3",
+     "i": "5",
+     "resultado": "15"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   20,
+   20,
+   10,
+   35,
+   10
+  ]
+ },
+ {
+  "f": "Día 16",
+  "c": "break",
+  "t": "Salir antes de tiempo",
+  "tema": "break y continue",
+  "meta": "Decides cuándo se detiene un ciclo y qué vueltas se salta.",
+  "rep": "Sin copiar, escribe un for que muestre del 1 al 5. Si te atoras, abre tabla.py.",
+  "idea": "break termina el ciclo en ese momento. continue deja la vuelta a la mitad y pasa a la siguiente.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "break",
+      "sale del ciclo"
+     ],
+     [
+      "Sigue",
+      "con lo que hay después"
+     ]
+    ],
+    [
+     [
+      "continue",
+      "deja esta vuelta"
+     ],
+     [
+      "Regresa",
+      "a la siguiente vuelta"
+     ]
+    ]
+   ]
+  },
+  "demo": "for numero in range(1, 8):\n    if numero == 3:\n        continue\n    if numero == 6:\n        break\n    print(numero)\nprint(\"Fin\")\n",
+  "ent": [],
+  "notas": {
+   "1": "numero toma el siguiente valor. Podría llegar hasta el 7.",
+   "2": "¿Es la vuelta que queremos saltar?",
+   "3": "Regresa arriba sin llegar al print: el 3 no aparece.",
+   "4": "¿Es momento de terminar?",
+   "5": "Sale del for. El 6 y el 7 ya no aparecen.",
+   "6": "Solo se muestra si no hubo continue ni break.",
+   "7": "Está fuera del for: break llega hasta aquí."
+  },
+  "vid": [
+   {
+    "t": "Ignorar vueltas en Python: continue, break y else",
+    "id": "ud7csszceG0",
+    "d": "6:32",
+    "c": "Commit That Line!"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Bucle while con continue y break",
+    "id": "nQxWthR71PI",
+    "d": "22:38",
+    "c": "Sergio A. Castaño Giraldo"
+   }
+  ],
+  "doc": [
+   "break y continue",
+   "https://docs.python.org/es/3/tutorial/controlflow.html#break-and-continue-statements"
+  ],
+  "cop": [
+   [
+    "eco.py",
+    "while True:\n    texto = input(\"Escribe algo (salir para terminar): \")\n    if texto == \"salir\":\n        break\n    if texto == \"\":\n        print(\"No escribiste nada\")\n        continue\n    print(f\"Escribiste {len(texto)} caracteres\")\nprint(\"Hasta luego\")\n"
+   ]
+  ],
+  "cam": [
+   "while True repite sin parar hasta que llega a break. Haz que también termine si escriben fin. Usa or.",
+   "Agrega .lower() para que SALIR también funcione.",
+   "Cambia break por continue, ejecuta y escribe salir. ¿Por qué ya no termina? Detenlo con Ctrl + C y déjalo como estaba."
+  ],
+  "err": [
+   "SyntaxError: 'break' outside loop",
+   "break solo funciona dentro de un while o de un for. Revisa los espacios al inicio de la línea."
+  ],
+  "ret": [
+   {
+    "a": "sin_multiplos.py",
+    "q": "Muestra los números del 1 al 10, pero sáltate los múltiplos de 3.",
+    "ej": "1\n2\n4\n5\n7\n8\n10",
+    "p": "Si numero % 3 == 0, usa continue.",
+    "s": "for numero in range(1, 11):\n    if numero % 3 == 0:\n        continue\n    print(numero)\n"
+   },
+   {
+    "a": "tres_intentos.py",
+    "q": "Da 3 intentos para escribir un PIN. Si aciertan, deja de preguntar.",
+    "ej": "PIN: 1111\nTe quedan 2 intentos\nPIN: 4321\nAcceso correcto",
+    "p": "Usa for intento in range(1, 4) y break cuando el PIN sea correcto.",
+    "s": "pin_correcto = \"4321\"\nfor intento in range(1, 4):\n    pin = input(\"PIN: \")\n    if pin == pin_correcto:\n        print(\"Acceso correcto\")\n        break\n    print(f\"Te quedan {3 - intento} intentos\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué números muestra este programa?",
+   "for n in range(1, 6):\n    if n == 4:\n        break\n    print(n)",
+   [
+    "1, 2, 3",
+    "1, 2, 3, 4",
+    "1, 2, 3, 5"
+   ],
+   0,
+   "En el 4 el ciclo termina antes de llegar al print. Con continue mostraría 1, 2, 3 y 5."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "numero": "1"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero == 3",
+     false
+    ],
+    "o": "",
+    "v": {
+     "numero": "1"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "numero == 6",
+     false
+    ],
+    "o": "",
+    "v": {
+     "numero": "1"
+    }
+   },
+   {
+    "n": 6,
+    "o": "1\n",
+    "v": {
+     "numero": "1"
+    }
+   },
+   {
+    "n": 1,
+    "o": "1\n",
+    "v": {
+     "numero": "2"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero == 3",
+     false
+    ],
+    "o": "1\n",
+    "v": {
+     "numero": "2"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "numero == 6",
+     false
+    ],
+    "o": "1\n",
+    "v": {
+     "numero": "2"
+    }
+   },
+   {
+    "n": 6,
+    "o": "1\n2\n",
+    "v": {
+     "numero": "2"
+    }
+   },
+   {
+    "n": 1,
+    "o": "1\n2\n",
+    "v": {
+     "numero": "3"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero == 3",
+     true
+    ],
+    "o": "1\n2\n",
+    "v": {
+     "numero": "3"
+    }
+   },
+   {
+    "n": 3,
+    "o": "1\n2\n",
+    "v": {
+     "numero": "3"
+    }
+   },
+   {
+    "n": 1,
+    "o": "1\n2\n",
+    "v": {
+     "numero": "4"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero == 3",
+     false
+    ],
+    "o": "1\n2\n",
+    "v": {
+     "numero": "4"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "numero == 6",
+     false
+    ],
+    "o": "1\n2\n",
+    "v": {
+     "numero": "4"
+    }
+   },
+   {
+    "n": 6,
+    "o": "1\n2\n4\n",
+    "v": {
+     "numero": "4"
+    }
+   },
+   {
+    "n": 1,
+    "o": "1\n2\n4\n",
+    "v": {
+     "numero": "5"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero == 3",
+     false
+    ],
+    "o": "1\n2\n4\n",
+    "v": {
+     "numero": "5"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "numero == 6",
+     false
+    ],
+    "o": "1\n2\n4\n",
+    "v": {
+     "numero": "5"
+    }
+   },
+   {
+    "n": 6,
+    "o": "1\n2\n4\n5\n",
+    "v": {
+     "numero": "5"
+    }
+   },
+   {
+    "n": 1,
+    "o": "1\n2\n4\n5\n",
+    "v": {
+     "numero": "6"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero == 3",
+     false
+    ],
+    "o": "1\n2\n4\n5\n",
+    "v": {
+     "numero": "6"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "numero == 6",
+     true
+    ],
+    "o": "1\n2\n4\n5\n",
+    "v": {
+     "numero": "6"
+    }
+   },
+   {
+    "n": 5,
+    "o": "1\n2\n4\n5\n",
+    "v": {
+     "numero": "6"
+    }
+   },
+   {
+    "n": 7,
+    "o": "1\n2\n4\n5\nFin\n",
+    "v": {
+     "numero": "6"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   8,
+   32,
+   10,
+   35,
+   10
+  ]
+ },
+ {
+  "f": "Día 17",
+  "c": "Depurar",
+  "t": "Encontrar errores",
+  "tema": "Leer errores y usar el depurador",
+  "meta": "Detienes tu programa en una línea y miras cuánto vale cada variable.",
+  "rep": "Ejecuta tres_intentos.py y falla las tres veces a propósito. Contesta: ¿qué hace break?",
+  "idea": "Hay errores que Python te avisa y errores que no: el programa funciona, pero el resultado está mal. Para encontrar los segundos, avanza línea por línea y compara lo que esperabas con lo que pasó.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Python avisa",
+      "Traceback"
+     ],
+     [
+      "Última línea",
+      "qué pasó"
+     ],
+     [
+      "line 4",
+      "dónde pasó"
+     ]
+    ],
+    [
+     [
+      "Python no avisa",
+      "resultado raro"
+     ],
+     [
+      "Punto rojo",
+      "detiene el programa"
+     ],
+     [
+      "Variables",
+      "míralas cambiar"
+     ]
+    ]
+   ]
+  },
+  "demo": "total = 0\nfor nota in range(8, 11):\n    total = nota\npromedio = total / 3\nprint(\"Promedio:\", promedio)\n",
+  "ent": [],
+  "notas": {
+   "1": "El acumulador empieza en 0.",
+   "2": "nota vale 8, 9 y 10. El promedio debería ser 9.",
+   "3": "Aquí está el error. Mira total: no se suma, se reemplaza en cada vuelta.",
+   "4": "Divide 10 entre 3, porque total solo guardó la última nota.",
+   "5": "El promedio de 8, 9 y 10 no puede ser 3.33. Python no avisó. Se arregla con total += nota en la línea 3."
+  },
+  "vid": [
+   {
+    "t": "Depurar en Python con VS Code: tu código línea a línea",
+    "id": "VL5xJmdAHes",
+    "d": "6:57",
+    "c": "Charly Cimino"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Aprende a usar el depurador de VS Code",
+    "id": "lPg5VUrOVgY",
+    "d": "17:53",
+    "c": "Mision Codigo"
+   }
+  ],
+  "doc": [
+   "Excepciones",
+   "https://docs.python.org/es/3/tutorial/errors.html#exceptions"
+  ],
+  "cop": [
+   [
+    "promedio_error.py",
+    "total = 0\nfor nota in range(8, 11):\n    total = nota\npromedio = total / 3\nprint(\"Promedio:\", promedio)\n"
+   ]
+  ],
+  "cam": [
+   "Haz clic a la izquierda del número 3, en el margen: aparece un punto rojo. Ahí se va a detener el programa.",
+   "Junto al botón ▶ hay una flecha. Ábrela y elige Python Debugger: Debug Python File.",
+   "Avanza con F10 y mira total en el panel Variables. Cuando veas el error, corrígelo y ejecuta otra vez: debe dar 9.0."
+  ],
+  "err": [
+   "Traceback (most recent call last)",
+   "Esa línea no es el error: es el camino que siguió Python. Lee la última línea para saber qué pasó y busca line para saber dónde."
+  ],
+  "ret": [
+   {
+    "a": "descuento_error.py",
+    "q": "Con 10% de descuento, algo de $200 debe costar $180. Este programa muestra 190. Encuentra el error y corrígelo.",
+    "ej": "Pagas: 180.0",
+    "p": "Detente en la línea 3. El programa resta 10 pesos, no el 10%. ¿Cómo calculas el 10% de 200?",
+    "s": "precio = 200\ndescuento = 10\nfinal = precio - precio * descuento / 100\nprint(\"Pagas:\", final)\n",
+    "c": "precio = 200\ndescuento = 10\nfinal = precio - descuento\nprint(\"Pagas:\", final)\n"
+   },
+   {
+    "a": "pares_error.py",
+    "q": "Este programa debe contar cuántos pares hay del 1 al 10. Son 5, pero muestra 1. Tiene 2 errores.",
+    "ej": "Pares: 5",
+    "p": "Mira pares en el depurador: ¿suma o se reemplaza? Después revisa cuál es el último número del range.",
+    "s": "pares = 0\nfor n in range(1, 11):\n    if n % 2 == 0:\n        pares += 1\nprint(\"Pares:\", pares)\n",
+    "c": "pares = 0\nfor n in range(1, 10):\n    if n % 2 == 0:\n        pares = 1\nprint(\"Pares:\", pares)\n"
+   }
+  ],
+  "quiz": [
+   "El promedio de 4 y 8 es 6, pero esto muestra 8.0. ¿Dónde está el error?",
+   "a = 4\nb = 8\npromedio = a + b / 2\nprint(promedio)",
+   [
+    "Línea 1",
+    "Línea 3",
+    "Línea 4"
+   ],
+   1,
+   "Python divide b / 2 antes de sumar. Faltan paréntesis: (a + b) / 2."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "total": "0"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "total": "0",
+     "nota": "8"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "total": "8",
+     "nota": "8"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "total": "8",
+     "nota": "9"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "total": "9",
+     "nota": "9"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "total": "9",
+     "nota": "10"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "total": "10",
+     "nota": "10"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "total": "10",
+     "nota": "10"
+    }
+   },
+   {
+    "n": 4,
+    "o": "",
+    "v": {
+     "total": "10",
+     "nota": "10",
+     "promedio": "3.3333333333333335"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Promedio: 3.3333333333333335\n",
+    "v": {
+     "total": "10",
+     "nota": "10",
+     "promedio": "3.3333333333333335"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   8,
+   32,
+   10,
+   35,
+   10
+  ]
+ },
+ {
+  "f": "Día 18",
+  "c": "Proyecto 2",
+  "t": "Proyecto: adivina el número",
+  "tema": "Niveles, intentos y otra partida",
+  "nota": "Hoy no hay tema nuevo. Si el video usa algo que no conoces, sigue adelante: tu versión solo usa lo que ya viste.",
+  "meta": "Mejoras tu juego: ahora tiene niveles y un límite de intentos.",
+  "rep": "Juega una partida de adivina.py. Anota 3 cosas que le faltan para ser un juego de verdad.",
+  "idea": "Un proyecto crece por partes. Primero haz que funcione una partida y después agrega los niveles.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Nivel",
+      "fácil, normal o difícil"
+     ],
+     [
+      "Adivinar",
+      "con límite de intentos"
+     ],
+     [
+      "Avisar",
+      "ganó o perdió"
+     ]
+    ]
+   ],
+   "lista": [
+    "Fácil: del 1 al 10 con 5 intentos",
+    "Normal: del 1 al 50 con 6 intentos",
+    "Difícil: del 1 al 100 con 7 intentos"
+   ]
+  },
+  "demo": "secreto = 7\ngano = False\nfor intento in range(1, 4):\n    numero = int(input(f\"Intento {intento} de 3: \"))\n    if numero == secreto:\n        gano = True\n        break\n    print(\"No es\")\nif gano:\n    print(\"¡Ganaste!\")\nelse:\n    print(f\"Perdiste. Era {secreto}\")\n",
+  "ent": [
+   "4",
+   "7"
+  ],
+  "notas": {
+   "1": "El número que hay que adivinar.",
+   "2": "Todavía no ha ganado. Esta variable recuerda si lo logró.",
+   "3": "Hay 3 intentos como máximo.",
+   "4": "Pide un número y muestra en qué intento va.",
+   "5": "¿Acertó?",
+   "6": "Anota que ganó.",
+   "7": "Ya no hace falta seguir preguntando: sale del for.",
+   "8": "Solo se muestra si no acertó.",
+   "9": "Al terminar el ciclo, revisa qué quedó anotado.",
+   "10": "gano es True, así que entra aquí.",
+   "12": "Solo se ejecuta si se acabaron los intentos."
+  },
+  "vid": [
+   {
+    "t": "Cómo crear un juego de adivinar el número en Python",
+    "id": "H2uYVmLD5gE",
+    "d": "10:15",
+    "c": "Programa Con Arnau"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Proyecto 1: adivina el número secreto",
+    "id": "GH6TOuYBVk0",
+    "d": "22:43",
+    "c": "La Geekipedia De Ernesto"
+   }
+  ],
+  "doc": [
+   "La función range()",
+   "https://docs.python.org/es/3/tutorial/controlflow.html#the-range-function"
+  ],
+  "cop": [
+   [
+    "adivina_niveles.py",
+    "import random\n\nprint(\"1 fácil: del 1 al 10, 5 intentos\")\nprint(\"2 normal: del 1 al 50, 6 intentos\")\nprint(\"3 difícil: del 1 al 100, 7 intentos\")\nnivel = input(\"Nivel: \")\nif nivel == \"1\":\n    maximo = 10\n    limite = 5\nelif nivel == \"2\":\n    maximo = 50\n    limite = 6\nelse:\n    maximo = 100\n    limite = 7\n\nsecreto = random.randint(1, maximo)\ngano = False\nfor intento in range(1, limite + 1):\n    numero = int(input(f\"Intento {intento} de {limite} (1 a {maximo}): \"))\n    if numero == secreto:\n        gano = True\n        break\n    elif numero \u003c secreto:\n        print(\"Más alto\")\n    else:\n        print(\"Más bajo\")\n\nif gano:\n    print(f\"¡Ganaste en el intento {intento}!\")\nelse:\n    print(f\"Perdiste. Era {secreto}\")\n"
+   ]
+  ],
+  "cam": [
+   "Juega una partida en cada nivel.",
+   "Agrega un nivel 4 imposible: del 1 al 1000 con 8 intentos. ¿Dónde va el elif?",
+   "Si gana en el primer intento, muestra un mensaje especial."
+  ],
+  "err": [
+   "ValueError: invalid literal for int() with base 10: 'siete'",
+   "Escribiste letras donde iba un número. En el día 27 aprenderás a evitar que el programa se detenga."
+  ],
+  "ret": [
+   {
+    "a": "otra_partida.py",
+    "q": "Haz un juego de adivinar del 1 al 10 que, al terminar, pregunte si quieres jugar otra vez.",
+    "ej": "Adivina (1 a 10): 5\nMás alto\nAdivina (1 a 10): 7\n¡Adivinaste!\n¿Otra partida? (si/no): no\nGracias por jugar",
+    "p": "Pon todo el juego dentro de otro while. El número secreto se elige adentro, para que cambie en cada partida.",
+    "s": "import random\n\notra = \"si\"\nwhile otra == \"si\":\n    secreto = random.randint(1, 10)\n    intento = 0\n    while intento != secreto:\n        intento = int(input(\"Adivina (1 a 10): \"))\n        if intento \u003c secreto:\n            print(\"Más alto\")\n        elif intento > secreto:\n            print(\"Más bajo\")\n    print(\"¡Adivinaste!\")\n    otra = input(\"¿Otra partida? (si/no): \").lower()\nprint(\"Gracias por jugar\")\n"
+   },
+   {
+    "a": "al_reves.py",
+    "q": "Ahora al revés: tú piensas un número del 1 al 100 y la computadora lo adivina. Contesta mayor, menor o si.",
+    "ej": "¿Es 50? menor\n¿Es 25? mayor\n¿Es 37? si\nLo adiviné en 3 intentos",
+    "p": "Guarda minimo y maximo, y pregunta siempre por el de en medio: (minimo + maximo) // 2.",
+    "s": "minimo = 1\nmaximo = 100\nintentos = 0\nrespuesta = \"\"\nwhile respuesta != \"si\":\n    numero = (minimo + maximo) // 2\n    intentos += 1\n    respuesta = input(f\"¿Es {numero}? \").lower()\n    if respuesta == \"mayor\":\n        minimo = numero + 1\n    elif respuesta == \"menor\":\n        maximo = numero - 1\nprint(f\"Lo adiviné en {intentos} intentos\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "for i in range(1, 4):\n    if i == 2:\n        break\nprint(i)",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   1,
+   "El ciclo se detiene cuando i vale 2, y la variable conserva ese valor."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "secreto": "7"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "secreto": "7",
+     "gano": "False"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "secreto": "7",
+     "gano": "False",
+     "intento": "1"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Intento 1 de 3: 4\n",
+    "v": {
+     "secreto": "7",
+     "gano": "False",
+     "intento": "1",
+     "numero": "4"
+    }
+   },
+   {
+    "n": 5,
+    "c": [
+     "numero == secreto",
+     false
+    ],
+    "o": "Intento 1 de 3: 4\n",
+    "v": {
+     "secreto": "7",
+     "gano": "False",
+     "intento": "1",
+     "numero": "4"
+    }
+   },
+   {
+    "n": 8,
+    "o": "Intento 1 de 3: 4\nNo es\n",
+    "v": {
+     "secreto": "7",
+     "gano": "False",
+     "intento": "1",
+     "numero": "4"
+    }
+   },
+   {
+    "n": 3,
+    "o": "Intento 1 de 3: 4\nNo es\n",
+    "v": {
+     "secreto": "7",
+     "gano": "False",
+     "intento": "2",
+     "numero": "4"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Intento 1 de 3: 4\nNo es\nIntento 2 de 3: 7\n",
+    "v": {
+     "secreto": "7",
+     "gano": "False",
+     "intento": "2",
+     "numero": "7"
+    }
+   },
+   {
+    "n": 5,
+    "c": [
+     "numero == secreto",
+     true
+    ],
+    "o": "Intento 1 de 3: 4\nNo es\nIntento 2 de 3: 7\n",
+    "v": {
+     "secreto": "7",
+     "gano": "False",
+     "intento": "2",
+     "numero": "7"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Intento 1 de 3: 4\nNo es\nIntento 2 de 3: 7\n",
+    "v": {
+     "secreto": "7",
+     "gano": "True",
+     "intento": "2",
+     "numero": "7"
+    }
+   },
+   {
+    "n": 7,
+    "o": "Intento 1 de 3: 4\nNo es\nIntento 2 de 3: 7\n",
+    "v": {
+     "secreto": "7",
+     "gano": "True",
+     "intento": "2",
+     "numero": "7"
+    }
+   },
+   {
+    "n": 9,
+    "c": [
+     "gano",
+     true
+    ],
+    "o": "Intento 1 de 3: 4\nNo es\nIntento 2 de 3: 7\n",
+    "v": {
+     "secreto": "7",
+     "gano": "True",
+     "intento": "2",
+     "numero": "7"
+    }
+   },
+   {
+    "n": 10,
+    "o": "Intento 1 de 3: 4\nNo es\nIntento 2 de 3: 7\n¡Ganaste!\n",
+    "v": {
+     "secreto": "7",
+     "gano": "True",
+     "intento": "2",
+     "numero": "7"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   12,
+   33,
+   10,
+   30,
+   10
+  ]
+ },
+ {
+  "f": "Día 19",
+  "c": "Listas",
+  "t": "Guardar muchas cosas",
+  "tema": "Listas",
+  "meta": "Guardas varias canciones en una sola variable.",
+  "rep": "Juega una partida de adivina_niveles.py. Después explica para qué sirve la variable gano.",
+  "idea": "Una lista guarda varios valores en orden. Cada uno tiene una posición, y se empieza a contar desde 0.",
+  "dib": {
+   "k": "cajas",
+   "tt": "canciones",
+   "r": [
+    "Luna",
+    "Fuego",
+    "Mar"
+   ],
+   "idx": 1,
+   "pie": "canciones[0] es Luna. La lista tiene 3 elementos, pero la última posición es la 2."
+  },
+  "demo": "canciones = [\"Luna\", \"Fuego\"]\ncanciones.append(\"Mar\")\nprint(canciones[0])\ncanciones[1] = \"Viento\"\nfor cancion in canciones:\n    print(\"-\", cancion)\nprint(len(canciones))\n",
+  "ent": [],
+  "notas": {
+   "1": "Crea una lista con 2 textos.",
+   "2": "append agrega un elemento al final.",
+   "3": "La posición 0 es el primer elemento.",
+   "4": "Cambia lo que había en la posición 1.",
+   "5": "cancion toma cada elemento, uno por vuelta.",
+   "6": "Muestra el elemento actual.",
+   "7": "len cuenta cuántos elementos hay."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Las listas. Vídeo 7",
+    "id": "Q8hugySbLQQ",
+    "d": "24:35",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Introducción a las listas en Python",
+    "id": "_IQHr4b4R30",
+    "d": "5:55",
+    "c": "Enrique Barros"
+   }
+  ],
+  "doc": [
+   "Listas",
+   "https://docs.python.org/es/3/tutorial/introduction.html#lists"
+  ],
+  "cop": [
+   [
+    "canciones.py",
+    "canciones = []\nfor i in range(3):\n    nueva = input(\"Escribe una canción: \")\n    canciones.append(nueva)\n\nprint(\"Tu lista:\")\nfor cancion in canciones:\n    print(\"-\", cancion)\nprint(f\"Tienes {len(canciones)} canciones\")\n"
+   ]
+  ],
+  "cam": [
+   "Pide 5 canciones en lugar de 3.",
+   "Antes de mostrarla, ordénala con canciones.sort().",
+   "Pregunta por una canción y di si está en la lista: if buscada in canciones."
+  ],
+  "err": [
+   "IndexError: list index out of range",
+   "Pediste una posición que no existe. Con 3 elementos, las posiciones son 0, 1 y 2."
+  ],
+  "ret": [
+   {
+    "a": "promedio.py",
+    "q": "Pide 4 calificaciones, guárdalas en una lista y muestra el promedio y la más alta.",
+    "ej": "Calificación: 8\nCalificación: 9\nCalificación: 7\nCalificación: 10\nPromedio: 8.5\nMás alta: 10",
+    "p": "sum(lista) suma todo, len(lista) cuenta y max(lista) da el mayor.",
+    "s": "calificaciones = []\nfor i in range(4):\n    nota = int(input(\"Calificación: \"))\n    calificaciones.append(nota)\npromedio = sum(calificaciones) / len(calificaciones)\nprint(f\"Promedio: {promedio}\")\nprint(f\"Más alta: {max(calificaciones)}\")\n"
+   },
+   {
+    "a": "pendientes.py",
+    "q": "Haz una lista de pendientes con menú: 1 agregar, 2 ver, 3 salir.",
+    "ej": "1 agregar, 2 ver, 3 salir: 1\nPendiente: Estudiar\n1 agregar, 2 ver, 3 salir: 2\n- Estudiar\n1 agregar, 2 ver, 3 salir: 3\nHasta luego",
+    "p": "Usa while opcion != \"3\" y, dentro, un if para cada opción.",
+    "s": "pendientes = []\nopcion = \"\"\nwhile opcion != \"3\":\n    opcion = input(\"1 agregar, 2 ver, 3 salir: \")\n    if opcion == \"1\":\n        pendientes.append(input(\"Pendiente: \"))\n    elif opcion == \"2\":\n        for pendiente in pendientes:\n            print(\"-\", pendiente)\nprint(\"Hasta luego\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "letras = [\"a\", \"b\", \"c\"]\nprint(letras[1])",
+   [
+    "a",
+    "b",
+    "c"
+   ],
+   1,
+   "Se cuenta desde 0: la posición 0 es a y la posición 1 es b."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "canciones": "['Luna', 'Fuego']"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "canciones": "['Luna', 'Fuego', 'Mar']"
+    }
+   },
+   {
+    "n": 3,
+    "o": "Luna\n",
+    "v": {
+     "canciones": "['Luna', 'Fuego', 'Mar']"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Luna\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Luna\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']",
+     "cancion": "\"Luna\""
+    }
+   },
+   {
+    "n": 6,
+    "o": "Luna\n- Luna\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']",
+     "cancion": "\"Luna\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "Luna\n- Luna\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']",
+     "cancion": "\"Viento\""
+    }
+   },
+   {
+    "n": 6,
+    "o": "Luna\n- Luna\n- Viento\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']",
+     "cancion": "\"Viento\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "Luna\n- Luna\n- Viento\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']",
+     "cancion": "\"Mar\""
+    }
+   },
+   {
+    "n": 6,
+    "o": "Luna\n- Luna\n- Viento\n- Mar\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']",
+     "cancion": "\"Mar\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "Luna\n- Luna\n- Viento\n- Mar\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']",
+     "cancion": "\"Mar\""
+    }
+   },
+   {
+    "n": 7,
+    "o": "Luna\n- Luna\n- Viento\n- Mar\n3\n",
+    "v": {
+     "canciones": "['Luna', 'Viento', 'Mar']",
+     "cancion": "\"Mar\""
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   26,
+   20,
+   10,
+   29,
+   10
+  ]
+ },
+ {
+  "f": "Día 20",
+  "c": "Filtrar listas",
+  "t": "Trabajar con listas",
+  "tema": "Filtrar, ordenar y borrar",
+  "nota": "El video también habla de diccionarios. Los verás con calma en el día 22.",
+  "meta": "Sacas de una lista solo lo que te interesa.",
+  "rep": "Ejecuta pendientes.py y agrega 3 cosas. Contesta: ¿qué posición tiene el primer elemento de una lista?",
+  "idea": "Para filtrar, empieza con una lista vacía, recorre la original y agrega solo lo que cumple la condición.",
+  "dib": {
+   "k": "cajas",
+   "tt": "precios",
+   "r": [
+    "30",
+    "12",
+    "45",
+    "20"
+   ],
+   "pie": "Si te quedas con los mayores que 25, la lista nueva es [30, 45]. La original no cambia."
+  },
+  "demo": "precios = [30, 12, 45, 20]\ncaros = []\nfor precio in precios:\n    if precio > 25:\n        caros.append(precio)\nprecios.remove(12)\nprecios.sort()\nprint(precios)\nprint(caros, sum(caros))\n",
+  "ent": [],
+  "notas": {
+   "1": "La lista original.",
+   "2": "Aquí van a quedar los que cumplan la condición.",
+   "3": "Toma un precio por vuelta.",
+   "4": "¿Cumple la condición?",
+   "5": "Sí: se agrega a la lista nueva.",
+   "6": "remove borra el elemento que tiene ese valor.",
+   "7": "sort ordena la lista de menor a mayor.",
+   "8": "La lista original ya cambió: falta el 12 y está ordenada.",
+   "9": "sum suma todos los elementos de la lista."
+  },
+  "vid": [
+   {
+    "t": "Listas y diccionarios en Python desde cero",
+    "id": "R_5bQ_7s9_k",
+    "d": "8:04",
+    "c": "DavorgDev"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Usar listas en un bucle for y calcular el promedio",
+    "id": "CtmC3p2KWNw",
+    "d": "4:53",
+    "c": "ProfeArenas"
+   }
+  ],
+  "doc": [
+   "Más sobre listas",
+   "https://docs.python.org/es/3/tutorial/datastructures.html#more-on-lists"
+  ],
+  "cop": [
+   [
+    "compras.py",
+    "compras = [\"pan\", \"leche\", \"huevo\", \"café\"]\n\nwhile len(compras) > 0:\n    print(\"Te falta comprar:\")\n    for producto in compras:\n        print(\"-\", producto)\n    comprado = input(\"¿Qué compraste? (salir para terminar): \").lower()\n    if comprado == \"salir\":\n        break\n    if comprado in compras:\n        compras.remove(comprado)\n    else:\n        print(\"Eso no está en la lista\")\n\nprint(f\"Quedaron {len(compras)} productos\")\n"
+   ]
+  ],
+  "cam": [
+   "Muestra la lista en orden alfabético con compras.sort().",
+   "Si el producto no está, pregunta si lo quieres agregar.",
+   "Prueba compras.pop(), que quita el último elemento. ¿En qué se diferencia de remove?"
+  ],
+  "err": [
+   "ValueError: list.remove(x): x not in list",
+   "Quisiste borrar algo que no está. Revisa antes con if producto in lista."
+  ],
+  "ret": [
+   {
+    "a": "aprobados.py",
+    "q": "Con la lista [8, 5, 10, 4, 7], crea otra que tenga solo las calificaciones de 6 o más.",
+    "ej": "Aprobados: [8, 10, 7]\nSon 3",
+    "p": "Empieza con aprobados = [] y usa append dentro de un if.",
+    "s": "calificaciones = [8, 5, 10, 4, 7]\naprobados = []\nfor nota in calificaciones:\n    if nota >= 6:\n        aprobados.append(nota)\nprint(\"Aprobados:\", aprobados)\nprint(\"Son\", len(aprobados))\n"
+   },
+   {
+    "a": "sin_repetir.py",
+    "q": "Pide 4 palabras y guarda solo las que no estén repetidas.",
+    "ej": "Palabra: sol\nPalabra: mar\nPalabra: sol\nPalabra: luna\n['sol', 'mar', 'luna']",
+    "p": "Antes de append, revisa con if palabra not in palabras.",
+    "s": "palabras = []\nfor i in range(4):\n    palabra = input(\"Palabra: \")\n    if palabra not in palabras:\n        palabras.append(palabra)\nprint(palabras)\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "n = [4, 1, 3]\nn.sort()\nprint(n[0], len(n))",
+   [
+    "4 3",
+    "1 3",
+    "1 2"
+   ],
+   1,
+   "sort deja la lista como [1, 3, 4]. El primero es 1 y hay 3 elementos."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[]"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[]",
+     "precio": "30"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "precio > 25",
+     true
+    ],
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[]",
+     "precio": "30"
+    }
+   },
+   {
+    "n": 5,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30]",
+     "precio": "30"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30]",
+     "precio": "12"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "precio > 25",
+     false
+    ],
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30]",
+     "precio": "12"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30]",
+     "precio": "45"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "precio > 25",
+     true
+    ],
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30]",
+     "precio": "45"
+    }
+   },
+   {
+    "n": 5,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30, 45]",
+     "precio": "45"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30, 45]",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "precio > 25",
+     false
+    ],
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30, 45]",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "precios": "[30, 12, 45, 20]",
+     "caros": "[30, 45]",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 6,
+    "o": "",
+    "v": {
+     "precios": "[30, 45, 20]",
+     "caros": "[30, 45]",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 7,
+    "o": "",
+    "v": {
+     "precios": "[20, 30, 45]",
+     "caros": "[30, 45]",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 8,
+    "o": "[20, 30, 45]\n",
+    "v": {
+     "precios": "[20, 30, 45]",
+     "caros": "[30, 45]",
+     "precio": "20"
+    }
+   },
+   {
+    "n": 9,
+    "o": "[20, 30, 45]\n[30, 45] 75\n",
+    "v": {
+     "precios": "[20, 30, 45]",
+     "caros": "[30, 45]",
+     "precio": "20"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   10,
+   32,
+   10,
+   33,
+   10
+  ]
+ },
+ {
+  "f": "Día 21",
+  "c": "Métodos",
+  "t": "Trabajar con textos",
+  "tema": "Métodos y rebanadas",
+  "meta": "Limpias, cortas y transformas lo que escribe una persona.",
+  "rep": "Ejecuta sin_repetir.py. Después contesta: ¿qué hace append y qué hace remove?",
+  "idea": "Un texto también tiene posiciones, como una lista. Con corchetes tomas una parte. Con métodos como upper() creas un texto nuevo: el original no cambia.",
+  "dib": {
+   "k": "cajas",
+   "tt": "palabra = \"PYTHON\"",
+   "r": [
+    "P",
+    "Y",
+    "T",
+    "H",
+    "O",
+    "N"
+   ],
+   "idx": 1,
+   "pie": "palabra[0] es P y palabra[-1] es N, la última. palabra[0:3] es PYT: la posición 3 no se incluye."
+  },
+  "demo": "texto = \"  Ana Ruiz  \"\nlimpio = texto.strip()\nprint(limpio.upper())\nprint(limpio[0:3])\npartes = limpio.split()\nprint(partes[1])\nprint(limpio.replace(\"Ana\", \"Eva\"))\nprint(limpio)\n",
+  "ent": [],
+  "notas": {
+   "1": "Tiene espacios de más al inicio y al final.",
+   "2": "strip quita esos espacios y devuelve un texto nuevo.",
+   "3": "upper lo pasa a mayúsculas.",
+   "4": "Toma las posiciones 0, 1 y 2.",
+   "5": "split separa el texto en una lista de palabras.",
+   "6": "La posición 1 es la segunda palabra.",
+   "7": "replace cambia una parte por otra.",
+   "8": "limpio sigue igual: los métodos no lo modificaron."
+  },
+  "vid": [
+   {
+    "t": "Métodos para cadenas de texto en Python",
+    "id": "hcn4Zc1T43A",
+    "d": "8:40",
+    "c": "Aprende a Programar"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Manipulación de cadenas de caracteres (strings)",
+    "id": "1CDE1pdVDGw",
+    "d": "28:30",
+    "c": "La Geekipedia De Ernesto"
+   }
+  ],
+  "doc": [
+   "Métodos de textos",
+   "https://docs.python.org/es/3/library/stdtypes.html#string-methods"
+  ],
+  "cop": [
+   [
+    "usuario.py",
+    "nombre = input(\"Nombre completo: \").strip().lower()\npartes = nombre.split()\nprimera = partes[0]\nultima = partes[-1]\nusuario = primera[0] + ultima\nprint(f\"Tu usuario es {usuario}\")\nprint(f\"Escribiste {len(partes)} palabras\")\n"
+   ]
+  ],
+  "cam": [
+   "Escribe tu nombre con mayúsculas y espacios de más. ¿El usuario sale igual?",
+   "Muestra también el nombre con nombre.title(). ¿Qué hace?",
+   "Agrega al usuario un número al azar del 10 al 99."
+  ],
+  "err": [
+   "El texto no cambió",
+   "Los métodos no modifican el original: devuelven uno nuevo. Guárdalo: texto = texto.upper()."
+  ],
+  "ret": [
+   {
+    "a": "vocales.py",
+    "q": "Pide una frase y cuenta cuántas vocales tiene.",
+    "ej": "Frase: Hola Python\nVocales: 3",
+    "p": "Recorre la frase con for, como si fuera una lista. Revisa si la letra está en \"aeiou\".",
+    "s": "frase = input(\"Frase: \").lower()\nvocales = 0\nfor letra in frase:\n    if letra in \"aeiou\":\n        vocales += 1\nprint(\"Vocales:\", vocales)\n"
+   },
+   {
+    "a": "palindromo.py",
+    "q": "Pide una palabra y di si se lee igual al revés.",
+    "ej": "Palabra: Reconocer\nSe lee igual al revés",
+    "p": "palabra[::-1] da la palabra al revés. Pasa todo a minúsculas antes de comparar.",
+    "s": "palabra = input(\"Palabra: \").lower()\nif palabra == palabra[::-1]:\n    print(\"Se lee igual al revés\")\nelse:\n    print(\"Se lee diferente al revés\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "t = \"python\"\nprint(t[1:4])",
+   [
+    "pyt",
+    "yth",
+    "ytho"
+   ],
+   1,
+   "Empieza en la posición 1, que es la y, y se detiene antes de la 4."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "texto": "\"  Ana Ruiz  \""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "texto": "\"  Ana Ruiz  \"",
+     "limpio": "\"Ana Ruiz\""
+    }
+   },
+   {
+    "n": 3,
+    "o": "ANA RUIZ\n",
+    "v": {
+     "texto": "\"  Ana Ruiz  \"",
+     "limpio": "\"Ana Ruiz\""
+    }
+   },
+   {
+    "n": 4,
+    "o": "ANA RUIZ\nAna\n",
+    "v": {
+     "texto": "\"  Ana Ruiz  \"",
+     "limpio": "\"Ana Ruiz\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "ANA RUIZ\nAna\n",
+    "v": {
+     "texto": "\"  Ana Ruiz  \"",
+     "limpio": "\"Ana Ruiz\"",
+     "partes": "['Ana', 'Ruiz']"
+    }
+   },
+   {
+    "n": 6,
+    "o": "ANA RUIZ\nAna\nRuiz\n",
+    "v": {
+     "texto": "\"  Ana Ruiz  \"",
+     "limpio": "\"Ana Ruiz\"",
+     "partes": "['Ana', 'Ruiz']"
+    }
+   },
+   {
+    "n": 7,
+    "o": "ANA RUIZ\nAna\nRuiz\nEva Ruiz\n",
+    "v": {
+     "texto": "\"  Ana Ruiz  \"",
+     "limpio": "\"Ana Ruiz\"",
+     "partes": "['Ana', 'Ruiz']"
+    }
+   },
+   {
+    "n": 8,
+    "o": "ANA RUIZ\nAna\nRuiz\nEva Ruiz\nAna Ruiz\n",
+    "v": {
+     "texto": "\"  Ana Ruiz  \"",
+     "limpio": "\"Ana Ruiz\"",
+     "partes": "['Ana', 'Ruiz']"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   10,
+   32,
+   10,
+   33,
+   10
+  ]
+ },
+ {
+  "f": "Día 22",
+  "c": "Diccionarios",
+  "t": "Guardar datos con nombre",
+  "tema": "Diccionarios",
+  "meta": "Haces una agenda donde buscas a una persona por su nombre.",
+  "rep": "Ejecuta usuario.py con el nombre de alguien de tu familia. Contesta: ¿cómo tomas la primera letra de un texto?",
+  "idea": "En una lista buscas por posición. En un diccionario buscas por nombre: cada clave tiene su valor.",
+  "dib": {
+   "k": "pares",
+   "tt": "contacto",
+   "r": [
+    [
+     "nombre",
+     "Ana"
+    ],
+    [
+     "telefono",
+     "555-0101"
+    ],
+    [
+     "ciudad",
+     "Puebla"
+    ]
+   ]
+  },
+  "demo": "contacto = {\"nombre\": \"Ana\", \"telefono\": \"555-0101\"}\ncontacto[\"ciudad\"] = \"Puebla\"\ncontacto[\"telefono\"] = \"555-0199\"\nprint(contacto[\"nombre\"])\nfor clave, valor in contacto.items():\n    print(clave, \"->\", valor)\n",
+  "ent": [],
+  "notas": {
+   "1": "Cada clave va antes de los dos puntos y su valor después.",
+   "2": "La clave ciudad no existía, así que se agrega.",
+   "3": "telefono ya existía, así que se reemplaza.",
+   "4": "Pide el valor que tiene la clave nombre.",
+   "5": "items() entrega la clave y el valor juntos.",
+   "6": "Muestra el par actual."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Los diccionarios. Vídeo 9",
+    "id": "2OmgHl8lp0I",
+    "d": "21:11",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Diccionarios en Python",
+    "id": "VJOTzCh3kcg",
+    "d": "8:02",
+    "c": "Aprende a Programar"
+   }
+  ],
+  "doc": [
+   "Diccionarios",
+   "https://docs.python.org/es/3/tutorial/datastructures.html#dictionaries"
+  ],
+  "cop": [
+   [
+    "agenda.py",
+    "agenda = {\"Ana\": \"555-0101\", \"Luis\": \"555-0102\"}\nopcion = \"\"\nwhile opcion != \"3\":\n    opcion = input(\"1 agregar, 2 buscar, 3 salir: \")\n    if opcion == \"1\":\n        nombre = input(\"Nombre: \")\n        agenda[nombre] = input(\"Teléfono: \")\n        print(\"Guardado\")\n    elif opcion == \"2\":\n        nombre = input(\"¿A quién buscas? \")\n        if nombre in agenda:\n            print(agenda[nombre])\n        else:\n            print(\"No está en la agenda\")\n"
+   ]
+  ],
+  "cam": [
+   "Agrega una opción para ver todos los contactos.",
+   "Agrega una opción para borrar: del agenda[nombre].",
+   "Muestra cuántos contactos hay con len(agenda)."
+  ],
+  "err": [
+   "KeyError: 'Pedro'",
+   "Pediste una clave que no existe. Revisa antes con if nombre in agenda."
+  ],
+  "ret": [
+   {
+    "a": "tienda.py",
+    "q": "Guarda 3 productos con su precio en un diccionario. Pide el producto y la cantidad, y muestra el total.",
+    "ej": "Producto: agua\nCantidad: 3\nTotal: $45",
+    "p": "El precio está en precios[producto]. Multiplícalo por la cantidad.",
+    "s": "precios = {\"agua\": 15, \"pan\": 12, \"fruta\": 20}\nproducto = input(\"Producto: \")\ncantidad = int(input(\"Cantidad: \"))\nif producto in precios:\n    total = precios[producto] * cantidad\n    print(f\"Total: ${total}\")\nelse:\n    print(\"No vendemos ese producto\")\n"
+   },
+   {
+    "a": "cuenta_letras.py",
+    "q": "Pide una palabra y cuenta cuántas veces aparece cada letra.",
+    "ej": "Palabra: casa\nc 1\na 2\ns 1",
+    "p": "Recorre la palabra con for. Si la letra ya está en el diccionario, suma 1. Si no, empieza en 1.",
+    "s": "palabra = input(\"Palabra: \")\nconteo = {}\nfor letra in palabra:\n    if letra in conteo:\n        conteo[letra] = conteo[letra] + 1\n    else:\n        conteo[letra] = 1\nfor letra, veces in conteo.items():\n    print(letra, veces)\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "d = {\"x\": 1}\nd[\"x\"] = 5\nd[\"y\"] = 2\nprint(d[\"x\"], len(d))",
+   [
+    "1 3",
+    "5 2",
+    "5 3"
+   ],
+   1,
+   "x se reemplaza por 5 y se agrega y. Quedan 2 claves."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0101'}"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0101', 'ciudad': 'Puebla'}"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Ana\n",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Ana\n",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}",
+     "clave": "\"nombre\"",
+     "valor": "\"Ana\""
+    }
+   },
+   {
+    "n": 6,
+    "o": "Ana\nnombre -> Ana\n",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}",
+     "clave": "\"nombre\"",
+     "valor": "\"Ana\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "Ana\nnombre -> Ana\n",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}",
+     "clave": "\"telefono\"",
+     "valor": "\"555-0199\""
+    }
+   },
+   {
+    "n": 6,
+    "o": "Ana\nnombre -> Ana\ntelefono -> 555-0199\n",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}",
+     "clave": "\"telefono\"",
+     "valor": "\"555-0199\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "Ana\nnombre -> Ana\ntelefono -> 555-0199\n",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}",
+     "clave": "\"ciudad\"",
+     "valor": "\"Puebla\""
+    }
+   },
+   {
+    "n": 6,
+    "o": "Ana\nnombre -> Ana\ntelefono -> 555-0199\nciudad -> Puebla\n",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}",
+     "clave": "\"ciudad\"",
+     "valor": "\"Puebla\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "Ana\nnombre -> Ana\ntelefono -> 555-0199\nciudad -> Puebla\n",
+    "v": {
+     "contacto": "{'nombre': 'Ana', 'telefono': '555-0199', 'ciudad': 'Puebla'}",
+     "clave": "\"ciudad\"",
+     "valor": "\"Puebla\""
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   23,
+   20,
+   10,
+   32,
+   10
+  ]
+ },
+ {
+  "f": "Día 23",
+  "c": "Tuplas y más",
+  "t": "Elegir cómo guardar",
+  "tema": "Tuplas, conjuntos y listas de diccionarios",
+  "meta": "Eliges la mejor forma de guardar cada cosa.",
+  "rep": "Ejecuta tienda.py. Contesta: ¿cuándo usarías una lista y cuándo un diccionario?",
+  "idea": "Una tupla no se puede cambiar. Un conjunto no guarda repetidos. Y una lista de diccionarios sirve para tener muchas fichas iguales, como una tabla.",
+  "dib": {
+   "k": "pares",
+   "h": [
+    "Forma",
+    "Cuándo usarla"
+   ],
+   "tt": "Cuatro formas de guardar datos",
+   "r": [
+    [
+     "Lista [ ]",
+     "varios valores en orden"
+    ],
+    [
+     "Diccionario { : }",
+     "buscar por nombre"
+    ],
+    [
+     "Tupla ( )",
+     "datos que no van a cambiar"
+    ],
+    [
+     "Conjunto { }",
+     "valores sin repetir"
+    ]
+   ]
+  },
+  "demo": "tallas = (\"chica\", \"mediana\", \"grande\")\nvisitas = [\"Ana\", \"Luis\", \"Ana\"]\npersonas = set(visitas)\nprint(tallas[0], len(visitas), len(personas))\nalumnos = [{\"nombre\": \"Ana\", \"nota\": 9}, {\"nombre\": \"Luis\", \"nota\": 7}]\nfor alumno in alumnos:\n    print(alumno[\"nombre\"], alumno[\"nota\"])\n",
+  "ent": [],
+  "notas": {
+   "1": "Una tupla usa paréntesis. Se lee igual que una lista, pero no se puede cambiar.",
+   "2": "En esta lista, Ana está dos veces.",
+   "3": "set crea un conjunto: quita los repetidos y no guarda un orden.",
+   "4": "Hubo 3 visitas, pero solo 2 personas distintas.",
+   "5": "Cada alumno es un diccionario con las mismas claves.",
+   "6": "alumno toma un diccionario por vuelta.",
+   "7": "Pide cada dato por su clave."
+  },
+  "vid": [
+   {
+    "t": "Listas, tuplas, conjuntos y diccionarios en 8 minutos",
+    "id": "v25-m1LOUiU",
+    "d": "8:20",
+    "c": "BitBoss"
+   },
+   {
+    "t": "Sets en Python",
+    "id": "-NZk_UneADg",
+    "d": "7:03",
+    "c": "Aprende a Programar"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Las tuplas. Vídeo 8",
+    "id": "Ufqh8aoR9hE",
+    "d": "18:41",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "doc": [
+   "Tuplas y secuencias",
+   "https://docs.python.org/es/3/tutorial/datastructures.html#tuples-and-sequences"
+  ],
+  "cop": [
+   [
+    "alumnos.py",
+    "alumnos = [\n    {\"nombre\": \"Ana\", \"nota\": 9},\n    {\"nombre\": \"Luis\", \"nota\": 5},\n    {\"nombre\": \"Eva\", \"nota\": 8},\n]\n\nnombre = input(\"Nombre: \")\nnota = int(input(\"Nota: \"))\nalumnos.append({\"nombre\": nombre, \"nota\": nota})\n\nfor alumno in alumnos:\n    if alumno[\"nota\"] >= 6:\n        estado = \"aprobó\"\n    else:\n        estado = \"no aprobó\"\n    print(alumno[\"nombre\"], alumno[\"nota\"], estado)\n"
+   ]
+  ],
+  "cam": [
+   "Agrega la clave grupo a cada alumno y muéstrala.",
+   "Calcula el promedio del grupo con un acumulador.",
+   "Guarda los grupos en un conjunto para ver cuáles hay: empieza con grupos = set() y usa grupos.add(...)."
+  ],
+  "err": [
+   "TypeError: 'tuple' object does not support item assignment",
+   "Quisiste cambiar una tupla. Si los datos van a cambiar, usa una lista con corchetes."
+  ],
+  "ret": [
+   {
+    "a": "invitados.py",
+    "q": "Esta lista tiene nombres repetidos: Ana, Luis, Ana, Eva, Luis. Muestra cuántas personas distintas hay.",
+    "ej": "En la lista: 5\nPersonas distintas: 3",
+    "p": "set(invitados) quita los repetidos y len los cuenta.",
+    "s": "invitados = [\"Ana\", \"Luis\", \"Ana\", \"Eva\", \"Luis\"]\ndistintos = set(invitados)\nprint(\"En la lista:\", len(invitados))\nprint(\"Personas distintas:\", len(distintos))\n"
+   },
+   {
+    "a": "mas_caro.py",
+    "q": "Guarda 3 productos con nombre y precio en una lista de diccionarios. Muestra el más caro.",
+    "ej": "El más caro es audífonos: $350",
+    "p": "Empieza suponiendo que el primero es el más caro. Recorre la lista y cámbialo si encuentras uno mayor.",
+    "s": "productos = [\n    {\"nombre\": \"libreta\", \"precio\": 45},\n    {\"nombre\": \"audífonos\", \"precio\": 350},\n    {\"nombre\": \"mochila\", \"precio\": 280},\n]\nmayor = productos[0]\nfor producto in productos:\n    if producto[\"precio\"] > mayor[\"precio\"]:\n        mayor = producto\nnombre = mayor[\"nombre\"]\nprecio = mayor[\"precio\"]\nprint(f\"El más caro es {nombre}: ${precio}\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "datos = [{\"x\": 1}, {\"x\": 5}]\nprint(datos[1][\"x\"])",
+   [
+    "1",
+    "5",
+    "Un error"
+   ],
+   1,
+   "datos[1] es el segundo diccionario, y su clave x vale 5."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']",
+     "personas": "{'Ana', 'Luis'}"
+    }
+   },
+   {
+    "n": 4,
+    "o": "chica 3 2\n",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']",
+     "personas": "{'Ana', 'Luis'}"
+    }
+   },
+   {
+    "n": 5,
+    "o": "chica 3 2\n",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']",
+     "personas": "{'Ana', 'Luis'}",
+     "alumnos": "[{'nombre': 'Ana', 'nota': 9}, {'nombre': 'Luis', 'nota': 7}]"
+    }
+   },
+   {
+    "n": 6,
+    "o": "chica 3 2\n",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']",
+     "personas": "{'Ana', 'Luis'}",
+     "alumnos": "[{'nombre': 'Ana', 'nota': 9}, {'nombre': 'Luis', 'nota': 7}]",
+     "alumno": "{'nombre': 'Ana', 'nota': 9}"
+    }
+   },
+   {
+    "n": 7,
+    "o": "chica 3 2\nAna 9\n",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']",
+     "personas": "{'Ana', 'Luis'}",
+     "alumnos": "[{'nombre': 'Ana', 'nota': 9}, {'nombre': 'Luis', 'nota': 7}]",
+     "alumno": "{'nombre': 'Ana', 'nota': 9}"
+    }
+   },
+   {
+    "n": 6,
+    "o": "chica 3 2\nAna 9\n",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']",
+     "personas": "{'Ana', 'Luis'}",
+     "alumnos": "[{'nombre': 'Ana', 'nota': 9}, {'nombre': 'Luis', 'nota': 7}]",
+     "alumno": "{'nombre': 'Luis', 'nota': 7}"
+    }
+   },
+   {
+    "n": 7,
+    "o": "chica 3 2\nAna 9\nLuis 7\n",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']",
+     "personas": "{'Ana', 'Luis'}",
+     "alumnos": "[{'nombre': 'Ana', 'nota': 9}, {'nombre': 'Luis', 'nota': 7}]",
+     "alumno": "{'nombre': 'Luis', 'nota': 7}"
+    }
+   },
+   {
+    "n": 6,
+    "o": "chica 3 2\nAna 9\nLuis 7\n",
+    "v": {
+     "tallas": "('chica', 'mediana', 'grande')",
+     "visitas": "['Ana', 'Luis', 'Ana']",
+     "personas": "{'Ana', 'Luis'}",
+     "alumnos": "[{'nombre': 'Ana', 'nota': 9}, {'nombre': 'Luis', 'nota': 7}]",
+     "alumno": "{'nombre': 'Luis', 'nota': 7}"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   17,
+   28,
+   10,
+   30,
+   10
+  ]
+ },
+ {
+  "f": "Día 24",
+  "c": "Proyecto 3",
+  "t": "Proyecto: control de gastos",
+  "tema": "Listas, diccionarios y un menú",
+  "nota": "Al cerrar el programa, los gastos se pierden. En el día 28 aprenderás a guardarlos en un archivo.",
+  "meta": "Haces un programa que registra tus gastos y los suma por categoría.",
+  "rep": "Ejecuta alumnos.py y agrega a alguien. Señala en qué línea se guarda el diccionario nuevo.",
+  "idea": "Todos los gastos van en una lista. Para el resumen, la recorres y acumulas en un diccionario: cada categoría lleva su propio total.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Un gasto",
+      "concepto, categoría y monto"
+     ],
+     [
+      "gastos",
+      "la lista con todos"
+     ],
+     [
+      "totales",
+      "la suma de cada categoría"
+     ]
+    ]
+   ]
+  },
+  "demo": "gastos = [(\"comida\", 80), (\"camión\", 20), (\"comida\", 50)]\ntotales = {}\nfor categoria, monto in gastos:\n    if categoria in totales:\n        totales[categoria] += monto\n    else:\n        totales[categoria] = monto\nprint(totales)\n",
+  "ent": [],
+  "notas": {
+   "1": "Para verlo más corto, aquí cada gasto es una tupla: categoría y monto.",
+   "2": "Aquí se van a acumular los totales.",
+   "3": "Separa cada tupla en dos variables.",
+   "4": "¿Ya existe esa categoría?",
+   "5": "Ya existía: suma el monto a lo que llevaba.",
+   "7": "Es la primera vez que aparece: se crea con ese monto.",
+   "8": "comida juntó 80 + 50."
+  },
+  "vid": [
+   {
+    "t": "Cómo gestionar un inventario de productos en Python",
+    "id": "fr_mKMh3mQQ",
+    "d": "7:42",
+    "c": "Programa Con Arnau"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Registro de gastos (usa funciones: mejor después del día 25)",
+    "id": "pcDOW3NpX7g",
+    "d": "28:46",
+    "c": "Programación con Cristian"
+   }
+  ],
+  "doc": [
+   "Técnicas para recorrer datos",
+   "https://docs.python.org/es/3/tutorial/datastructures.html#looping-techniques"
+  ],
+  "cop": [
+   [
+    "control_gastos.py",
+    "gastos = []\n\nwhile True:\n    print()\n    opcion = input(\"1 agregar, 2 ver, 3 resumen, 4 salir: \")\n    if opcion == \"1\":\n        concepto = input(\"Concepto: \")\n        categoria = input(\"Categoría: \").strip().lower()\n        monto = float(input(\"Monto: \"))\n        gastos.append({\"concepto\": concepto, \"categoria\": categoria, \"monto\": monto})\n        print(\"Guardado\")\n    elif opcion == \"2\":\n        for gasto in gastos:\n            print(\"-\", gasto[\"concepto\"], gasto[\"monto\"])\n    elif opcion == \"3\":\n        total = 0\n        totales = {}\n        for gasto in gastos:\n            categoria = gasto[\"categoria\"]\n            monto = gasto[\"monto\"]\n            total += monto\n            if categoria in totales:\n                totales[categoria] += monto\n            else:\n                totales[categoria] = monto\n        for categoria, suma in totales.items():\n            print(f\"{categoria}: ${suma:.2f}\")\n        print(f\"Total: ${total:.2f}\")\n    elif opcion == \"4\":\n        break\n    else:\n        print(\"Elige una opción del 1 al 4\")\nprint(\"Hasta luego\")\n"
+   ]
+  ],
+  "cam": [
+   "Registra 5 gastos de 2 categorías y comprueba con calculadora que el resumen sea correcto.",
+   "Agrega una opción para borrar el último gasto con gastos.pop().",
+   "Avisa si el total pasa de un límite que tú elijas."
+  ],
+  "err": [
+   "KeyError: 'categoría'",
+   "La clave se debe escribir igual en todo el programa. categoria y categoría son distintas."
+  ],
+  "ret": [
+   {
+    "a": "porcentajes.py",
+    "q": "Guarda estos totales en un diccionario: comida 130, camión 20 y cine 50. Muestra qué porcentaje es cada uno.",
+    "ej": "comida: 65%\ncamión: 10%\ncine: 25%",
+    "p": "sum(totales.values()) da la suma de todos. Con :.0f quitas los decimales.",
+    "s": "totales = {\"comida\": 130, \"camión\": 20, \"cine\": 50}\nsuma = sum(totales.values())\nfor categoria, monto in totales.items():\n    porcentaje = monto / suma * 100\n    print(f\"{categoria}: {porcentaje:.0f}%\")\n"
+   },
+   {
+    "a": "dividir_gastos.py",
+    "q": "En un viaje, Ana pagó $300, Luis $150 y Eva nada. Muestra cuánto recibe o pone cada quien para quedar iguales.",
+    "ej": "A cada quien le toca $150\nAna recibe $150\nLuis queda a mano\nEva pone $150",
+    "p": "Calcula cuánto le toca a cada quien y réstaselo a lo que pagó. Si el resultado es positivo, recibe.",
+    "s": "pagos = {\"Ana\": 300, \"Luis\": 150, \"Eva\": 0}\ntoca = sum(pagos.values()) // len(pagos)\nprint(f\"A cada quien le toca ${toca}\")\nfor nombre, pago in pagos.items():\n    diferencia = pago - toca\n    if diferencia > 0:\n        print(f\"{nombre} recibe ${diferencia}\")\n    elif diferencia \u003c 0:\n        print(f\"{nombre} pone ${-diferencia}\")\n    else:\n        print(f\"{nombre} queda a mano\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "t = {\"a\": 1}\nfor x in [\"a\", \"b\", \"a\"]:\n    if x in t:\n        t[x] += 1\n    else:\n        t[x] = 1\nprint(t[\"a\"], t[\"b\"])",
+   [
+    "2 1",
+    "3 1",
+    "3 2"
+   ],
+   1,
+   "a empieza en 1 y aparece dos veces, así que llega a 3. b aparece una vez."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{}"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{}",
+     "categoria": "\"comida\"",
+     "monto": "80"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "categoria in totales",
+     false
+    ],
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{}",
+     "categoria": "\"comida\"",
+     "monto": "80"
+    }
+   },
+   {
+    "n": 7,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 80}",
+     "categoria": "\"comida\"",
+     "monto": "80"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 80}",
+     "categoria": "\"camión\"",
+     "monto": "20"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "categoria in totales",
+     false
+    ],
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 80}",
+     "categoria": "\"camión\"",
+     "monto": "20"
+    }
+   },
+   {
+    "n": 7,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 80, 'camión': 20}",
+     "categoria": "\"camión\"",
+     "monto": "20"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 80, 'camión': 20}",
+     "categoria": "\"comida\"",
+     "monto": "50"
+    }
+   },
+   {
+    "n": 4,
+    "c": [
+     "categoria in totales",
+     true
+    ],
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 80, 'camión': 20}",
+     "categoria": "\"comida\"",
+     "monto": "50"
+    }
+   },
+   {
+    "n": 5,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 130, 'camión': 20}",
+     "categoria": "\"comida\"",
+     "monto": "50"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 130, 'camión': 20}",
+     "categoria": "\"comida\"",
+     "monto": "50"
+    }
+   },
+   {
+    "n": 8,
+    "o": "{'comida': 130, 'camión': 20}\n",
+    "v": {
+     "gastos": "[('comida', 80), ('camión', 20), ('comida', 50)]",
+     "totales": "{'comida': 130, 'camión': 20}",
+     "categoria": "\"comida\"",
+     "monto": "50"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   9,
+   41,
+   10,
+   25,
+   10
+  ]
+ },
+ {
+  "f": "Día 25",
+  "c": "Funciones",
+  "t": "Crear tus propias herramientas",
+  "tema": "Funciones",
+  "meta": "Escribes un bloque una vez y lo usas cuando quieras.",
+  "rep": "Ejecuta control_gastos.py. Busca en el código dos partes que hagan cosas distintas y ponle un nombre a cada una.",
+  "idea": "Una función es como una máquina: le das algo, trabaja y te devuelve un resultado con return.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Entrada",
+      "\"Ana\""
+     ],
+     [
+      "saludar(nombre)",
+      "junta los textos"
+     ],
+     [
+      "return",
+      "\"Hola, Ana\""
+     ]
+    ]
+   ]
+  },
+  "demo": "def saludar(nombre):\n    mensaje = \"Hola, \" + nombre\n    return mensaje\n\ntexto = saludar(\"Ana\")\nprint(texto)\nprint(saludar(\"Luis\"))\n",
+  "ent": [],
+  "notas": {
+   "1": "def solo guarda la función. Todavía no se ejecuta lo de adentro.",
+   "2": "Dentro de la función, nombre tiene lo que le mandaste.",
+   "3": "return entrega el resultado y termina la función.",
+   "5": "Llama a la función y guarda lo que devuelve.",
+   "6": "Muestra el resultado guardado.",
+   "7": "La misma función sirve con otro dato."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Funciones I. Vídeo 5",
+    "id": "VY448UWAQ_0",
+    "d": "18:26",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Funciones II. Vídeo 6",
+    "id": "vawEHhV_HFA",
+    "d": "16:34",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "doc": [
+   "Definir funciones",
+   "https://docs.python.org/es/3/tutorial/controlflow.html#defining-functions"
+  ],
+  "cop": [
+   [
+    "calculadora.py",
+    "def sumar(a, b):\n    return a + b\n\n\ndef restar(a, b):\n    return a - b\n\n\ndef multiplicar(a, b):\n    return a * b\n\n\nx = float(input(\"Primer número: \"))\noperacion = input(\"Operación (+, -, *): \")\ny = float(input(\"Segundo número: \"))\n\nif operacion == \"+\":\n    print(sumar(x, y))\nelif operacion == \"-\":\n    print(restar(x, y))\nelif operacion == \"*\":\n    print(multiplicar(x, y))\nelse:\n    print(\"No conozco esa operación\")\n"
+   ]
+  ],
+  "cam": [
+   "Agrega la función dividir y su elif.",
+   "Agrega una función potencia que use **.",
+   "Pon todo dentro de un while para hacer varias cuentas seguidas."
+  ],
+  "err": [
+   "Aparece None en la terminal",
+   "La función no tiene return. print muestra algo en pantalla, pero no devuelve el valor."
+  ],
+  "ret": [
+   {
+    "a": "area.py",
+    "q": "Crea una función area que reciba base y altura y devuelva el área de un rectángulo.",
+    "ej": "Base: 4\nAltura: 5\nÁrea: 20.0",
+    "p": "def area(base, altura): y dentro, return base * altura.",
+    "s": "def area(base, altura):\n    return base * altura\n\n\nb = float(input(\"Base: \"))\nh = float(input(\"Altura: \"))\nprint(f\"Área: {area(b, h)}\")\n"
+   },
+   {
+    "a": "pares.py",
+    "q": "Crea una función es_par que devuelva True o False. Úsala para mostrar solo los pares del 1 al 10.",
+    "ej": "2\n4\n6\n8\n10",
+    "p": "return numero % 2 == 0 ya devuelve True o False.",
+    "s": "def es_par(numero):\n    return numero % 2 == 0\n\n\nfor i in range(1, 11):\n    if es_par(i):\n        print(i)\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "def doble(n):\n    return n * 2\n\nprint(doble(3) + 1)",
+   [
+    "6",
+    "7",
+    "8"
+   ],
+   1,
+   "doble(3) devuelve 6 y después se suma 1."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {}
+   },
+   {
+    "n": 5,
+    "o": "",
+    "v": {},
+    "f": "saludar",
+    "l": {
+     "nombre": "\"Ana\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {},
+    "f": "saludar",
+    "l": {
+     "nombre": "\"Ana\"",
+     "mensaje": "\"Hola, Ana\""
+    }
+   },
+   {
+    "n": 3,
+    "r": "\"Hola, Ana\"",
+    "o": "",
+    "v": {},
+    "f": "saludar",
+    "l": {
+     "nombre": "\"Ana\"",
+     "mensaje": "\"Hola, Ana\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "",
+    "v": {
+     "texto": "\"Hola, Ana\""
+    }
+   },
+   {
+    "n": 6,
+    "o": "Hola, Ana\n",
+    "v": {
+     "texto": "\"Hola, Ana\""
+    }
+   },
+   {
+    "n": 7,
+    "o": "Hola, Ana\n",
+    "v": {
+     "texto": "\"Hola, Ana\""
+    },
+    "f": "saludar",
+    "l": {
+     "nombre": "\"Luis\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "Hola, Ana\n",
+    "v": {
+     "texto": "\"Hola, Ana\""
+    },
+    "f": "saludar",
+    "l": {
+     "nombre": "\"Luis\"",
+     "mensaje": "\"Hola, Luis\""
+    }
+   },
+   {
+    "n": 3,
+    "r": "\"Hola, Luis\"",
+    "o": "Hola, Ana\n",
+    "v": {
+     "texto": "\"Hola, Ana\""
+    },
+    "f": "saludar",
+    "l": {
+     "nombre": "\"Luis\"",
+     "mensaje": "\"Hola, Luis\""
+    }
+   },
+   {
+    "n": 7,
+    "o": "Hola, Ana\nHola, Luis\n",
+    "v": {
+     "texto": "\"Hola, Ana\""
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   20,
+   20,
+   10,
+   35,
+   10
+  ]
+ },
+ {
+  "f": "Día 26",
+  "c": "return",
+  "t": "Funciones a tu medida",
+  "tema": "Parámetros, y return contra print",
+  "meta": "Haces funciones flexibles y usas su resultado en otras cuentas.",
+  "rep": "Ejecuta area.py. Explica con tus palabras qué hace def y qué hace return.",
+  "idea": "print enseña un valor en la pantalla. return lo entrega al programa para que lo sigas usando. Si una función no tiene return, devuelve None.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "return total",
+      "entrega 116"
+     ],
+     [
+      "a = con_iva(100)",
+      "a guarda 116"
+     ],
+     [
+      "a * 2",
+      "232"
+     ]
+    ],
+    [
+     [
+      "print(total)",
+      "muestra 116"
+     ],
+     [
+      "a = con_iva(100)",
+      "a guarda None"
+     ],
+     [
+      "a * 2",
+      "da error"
+     ]
+    ]
+   ]
+  },
+  "demo": "def con_iva(precio, iva=16):\n    total = precio + precio * iva / 100\n    return total\n\ndef mostrar(texto):\n    print(\"Total:\", texto)\n\na = con_iva(100)\nb = con_iva(100, 8)\nmostrar(a + b)\nc = mostrar(\"listo\")\nprint(c)\n",
+  "ent": [],
+  "notas": {
+   "1": "iva=16 es un valor por omisión: se usa si no mandas otro.",
+   "2": "total solo existe dentro de la función.",
+   "3": "Entrega el resultado y termina la función.",
+   "5": "Guarda otra función. Esta no tiene return.",
+   "6": "Muestra algo en la terminal, pero no entrega nada.",
+   "8": "Solo manda el precio, así que iva vale 16.",
+   "9": "Ahora iva vale 8.",
+   "10": "Como con_iva usa return, puedes sumar los dos resultados.",
+   "11": "mostrar no tiene return. ¿Qué se guarda en c?",
+   "12": "c guarda None, que significa \"no hay valor\"."
+  },
+  "vid": [
+   {
+    "t": "Funciones: def, None, return vs print y argumentos",
+    "id": "9k91jETchkI",
+    "d": "16:13",
+    "c": "BitBoss"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Funciones a fondo: parámetros, return y errores comunes",
+    "id": "sglOTKz6sa4",
+    "d": "7:26",
+    "c": "DavorgDev"
+   },
+   {
+    "t": "Funciones en Python: parámetros y return",
+    "id": "g78juF9pB_w",
+    "d": "10:12",
+    "c": "Code Hive"
+   }
+  ],
+  "doc": [
+   "Más sobre funciones",
+   "https://docs.python.org/es/3/tutorial/controlflow.html#more-on-defining-functions"
+  ],
+  "cop": [
+   [
+    "ticket.py",
+    "def calcular_total(precio, cantidad=1, descuento=0):\n    subtotal = precio * cantidad\n    return subtotal - subtotal * descuento / 100\n\n\ndef linea(nombre, total):\n    return f\"{nombre}: ${total:.2f}\"\n\n\npan = calcular_total(12, 5)\nagua = calcular_total(15, descuento=10)\nprint(linea(\"Pan\", pan))\nprint(linea(\"Agua\", agua))\nprint(linea(\"Total\", pan + agua))\n"
+   ]
+  ],
+  "cam": [
+   "Agrega otro producto con cantidad y descuento, y súmalo al total.",
+   "En calcular_total, cambia return por print( ) y ejecuta. ¿Por qué falla? Luego déjalo como estaba.",
+   "Escribe print(subtotal) al final del programa y lee el error. Luego borra esa línea."
+  ],
+  "err": [
+   "NameError: name 'subtotal' is not defined",
+   "subtotal solo existe dentro de su función. Lo que necesites afuera, entrégalo con return."
+  ],
+  "ret": [
+   {
+    "a": "temperatura.py",
+    "q": "Crea una función que reciba grados Celsius y devuelva los grados Fahrenheit.",
+    "ej": "Celsius: 25\nFahrenheit: 77.0",
+    "p": "La cuenta es celsius * 9 / 5 + 32.",
+    "s": "def a_fahrenheit(celsius):\n    return celsius * 9 / 5 + 32\n\n\ngrados = float(input(\"Celsius: \"))\nprint(\"Fahrenheit:\", a_fahrenheit(grados))\n"
+   },
+   {
+    "a": "estadisticas.py",
+    "q": "Crea las funciones sumar, promediar y buscar_mayor. Cada una recibe una lista. No uses sum() ni max().",
+    "ej": "Suma: 24\nPromedio: 8.0\nMayor: 10",
+    "p": "promediar puede llamar a sumar y dividir entre len(numeros).",
+    "s": "def sumar(numeros):\n    total = 0\n    for n in numeros:\n        total += n\n    return total\n\n\ndef promediar(numeros):\n    return sumar(numeros) / len(numeros)\n\n\ndef buscar_mayor(numeros):\n    mayor = numeros[0]\n    for n in numeros:\n        if n > mayor:\n            mayor = n\n    return mayor\n\n\nnotas = [8, 10, 6]\nprint(\"Suma:\", sumar(notas))\nprint(\"Promedio:\", promediar(notas))\nprint(\"Mayor:\", buscar_mayor(notas))\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "def f(n):\n    print(n + 1)\n\nx = f(4)\nprint(x)",
+   [
+    "5",
+    "5 y después None",
+    "5 y después 5"
+   ],
+   1,
+   "f muestra 5, pero no tiene return. Por eso x guarda None."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {}
+   },
+   {
+    "n": 5,
+    "o": "",
+    "v": {}
+   },
+   {
+    "n": 8,
+    "o": "",
+    "v": {},
+    "f": "con_iva",
+    "l": {
+     "precio": "100",
+     "iva": "16"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {},
+    "f": "con_iva",
+    "l": {
+     "precio": "100",
+     "iva": "16",
+     "total": "116.0"
+    }
+   },
+   {
+    "n": 3,
+    "r": "116.0",
+    "o": "",
+    "v": {},
+    "f": "con_iva",
+    "l": {
+     "precio": "100",
+     "iva": "16",
+     "total": "116.0"
+    }
+   },
+   {
+    "n": 8,
+    "o": "",
+    "v": {
+     "a": "116.0"
+    }
+   },
+   {
+    "n": 9,
+    "o": "",
+    "v": {
+     "a": "116.0"
+    },
+    "f": "con_iva",
+    "l": {
+     "precio": "100",
+     "iva": "8"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "a": "116.0"
+    },
+    "f": "con_iva",
+    "l": {
+     "precio": "100",
+     "iva": "8",
+     "total": "108.0"
+    }
+   },
+   {
+    "n": 3,
+    "r": "108.0",
+    "o": "",
+    "v": {
+     "a": "116.0"
+    },
+    "f": "con_iva",
+    "l": {
+     "precio": "100",
+     "iva": "8",
+     "total": "108.0"
+    }
+   },
+   {
+    "n": 9,
+    "o": "",
+    "v": {
+     "a": "116.0",
+     "b": "108.0"
+    }
+   },
+   {
+    "n": 10,
+    "o": "",
+    "v": {
+     "a": "116.0",
+     "b": "108.0"
+    },
+    "f": "mostrar",
+    "l": {
+     "texto": "224.0"
+    }
+   },
+   {
+    "n": 6,
+    "r": "None",
+    "o": "Total: 224.0\n",
+    "v": {
+     "a": "116.0",
+     "b": "108.0"
+    },
+    "f": "mostrar",
+    "l": {
+     "texto": "224.0"
+    }
+   },
+   {
+    "n": 10,
+    "o": "Total: 224.0\n",
+    "v": {
+     "a": "116.0",
+     "b": "108.0"
+    }
+   },
+   {
+    "n": 11,
+    "o": "Total: 224.0\n",
+    "v": {
+     "a": "116.0",
+     "b": "108.0"
+    },
+    "f": "mostrar",
+    "l": {
+     "texto": "\"listo\""
+    }
+   },
+   {
+    "n": 6,
+    "r": "None",
+    "o": "Total: 224.0\nTotal: listo\n",
+    "v": {
+     "a": "116.0",
+     "b": "108.0"
+    },
+    "f": "mostrar",
+    "l": {
+     "texto": "\"listo\""
+    }
+   },
+   {
+    "n": 11,
+    "o": "Total: 224.0\nTotal: listo\n",
+    "v": {
+     "a": "116.0",
+     "b": "108.0",
+     "c": "None"
+    }
+   },
+   {
+    "n": 12,
+    "o": "Total: 224.0\nTotal: listo\nNone\n",
+    "v": {
+     "a": "116.0",
+     "b": "108.0",
+     "c": "None"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   18,
+   27,
+   10,
+   30,
+   10
+  ]
+ },
+ {
+  "f": "Día 27",
+  "c": "try / except",
+  "t": "Programas que no se rompen",
+  "tema": "Errores con try y except",
+  "nota": "También sirve para ponerte al corriente. Si te falta un día, termínalo primero.",
+  "meta": "Tu programa avisa del error y sigue funcionando.",
+  "rep": "Ejecuta calculadora.py y escribe hola en lugar de un número. Lee la última línea del error: ahí dice qué pasó.",
+  "idea": "Python intenta lo que está en try. Si algo falla, salta a except en lugar de detenerse.",
+  "dib": {
+   "k": "intenta",
+   "a": "numero = int(\"hola\")",
+   "ok": "Guarda el número y sigue",
+   "no": "Muestra un aviso y vuelve a preguntar"
+  },
+  "demo": "numero = None\nwhile numero is None:\n    try:\n        numero = int(input(\"Escribe un número: \"))\n    except ValueError:\n        print(\"Eso no es un número entero\")\nprint(\"Tu número es\", numero)\n",
+  "ent": [
+   "hola",
+   "8"
+  ],
+  "notas": {
+   "1": "None significa que todavía no hay valor.",
+   "2": "Repite mientras no haya un número válido.",
+   "3": "A partir de aquí, Python está preparado por si algo falla.",
+   "4": "int() intenta convertir lo que escribiste.",
+   "5": "int() falló con un ValueError, así que salta aquí.",
+   "6": "Avisa y vuelve arriba. El programa no se rompió.",
+   "7": "Ya hay un número válido."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Excepciones I. Vídeo 21",
+    "id": "2MaAs7XU2T0",
+    "d": "15:49",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Excepciones II. Vídeo 22",
+    "id": "HH3c6ZBvSx8",
+    "d": "19:47",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "doc": [
+   "Manejar errores",
+   "https://docs.python.org/es/3/tutorial/errors.html#handling-exceptions"
+  ],
+  "cop": [
+   [
+    "calculadora_segura.py",
+    "def pedir_numero(mensaje):\n    while True:\n        try:\n            return float(input(mensaje))\n        except ValueError:\n            print(\"Escribe solo números\")\n\n\na = pedir_numero(\"Primer número: \")\nb = pedir_numero(\"Segundo número: \")\ntry:\n    print(f\"La división es {a / b}\")\nexcept ZeroDivisionError:\n    print(\"No se puede dividir entre cero\")\n"
+   ]
+  ],
+  "cam": [
+   "Prueba con letras, con un espacio y con 0 como segundo número.",
+   "Agrega la suma, la resta y la multiplicación.",
+   "Copia la función pedir_numero en adivina.py para que el juego no se rompa."
+  ],
+  "err": [
+   "SyntaxError: expected 'except' or 'finally' block",
+   "Escribiste try sin su except. Siempre van juntos y con el mismo espacio al inicio."
+  ],
+  "ret": [
+   {
+    "a": "edad_segura.py",
+    "q": "Pide la edad hasta que sea un número entre 0 y 120.",
+    "ej": "Edad: abc\nEscribe un número\nEdad: 200\nDebe estar entre 0 y 120\nEdad: 18\nEdad guardada: 18",
+    "p": "Empieza con edad = -1 y repite mientras edad \u003c 0 or edad > 120.",
+    "s": "edad = -1\nwhile edad \u003c 0 or edad > 120:\n    try:\n        edad = int(input(\"Edad: \"))\n        if edad \u003c 0 or edad > 120:\n            print(\"Debe estar entre 0 y 120\")\n    except ValueError:\n        print(\"Escribe un número\")\nprint(f\"Edad guardada: {edad}\")\n"
+   },
+   {
+    "a": "examen.py",
+    "q": "Repaso: guarda 3 preguntas con su respuesta en un diccionario. Hazlas una por una y muestra los aciertos.",
+    "ej": "¿Capital de México? ciudad de méxico\nCorrecto\n¿Cuánto es 7 x 8? 54\nEra: 56\n¿Color del cielo? azul\nCorrecto\nAciertos: 2 de 3",
+    "p": "Recorre con for pregunta, correcta in preguntas.items(). Usa .lower() en la respuesta.",
+    "s": "preguntas = {\n    \"¿Capital de México? \": \"ciudad de méxico\",\n    \"¿Cuánto es 7 x 8? \": \"56\",\n    \"¿Color del cielo? \": \"azul\",\n}\naciertos = 0\nfor pregunta, correcta in preguntas.items():\n    respuesta = input(pregunta).lower()\n    if respuesta == correcta:\n        print(\"Correcto\")\n        aciertos = aciertos + 1\n    else:\n        print(\"Era:\", correcta)\nprint(f\"Aciertos: {aciertos} de {len(preguntas)}\")\n"
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "try:\n    n = int(\"cinco\")\n    print(\"A\")\nexcept ValueError:\n    print(\"B\")",
+   [
+    "A",
+    "B",
+    "A y B"
+   ],
+   1,
+   "int(\"cinco\") falla, así que salta a except sin llegar al print de A."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "numero": "None"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero is None",
+     true
+    ],
+    "o": "",
+    "v": {
+     "numero": "None"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "numero": "None"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Escribe un número: hola\n",
+    "v": {
+     "numero": "None"
+    }
+   },
+   {
+    "n": 5,
+    "o": "Escribe un número: hola\n",
+    "v": {
+     "numero": "None"
+    }
+   },
+   {
+    "n": 6,
+    "o": "Escribe un número: hola\nEso no es un número entero\n",
+    "v": {
+     "numero": "None"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero is None",
+     true
+    ],
+    "o": "Escribe un número: hola\nEso no es un número entero\n",
+    "v": {
+     "numero": "None"
+    }
+   },
+   {
+    "n": 3,
+    "o": "Escribe un número: hola\nEso no es un número entero\n",
+    "v": {
+     "numero": "None"
+    }
+   },
+   {
+    "n": 4,
+    "o": "Escribe un número: hola\nEso no es un número entero\nEscribe un número: 8\n",
+    "v": {
+     "numero": "8"
+    }
+   },
+   {
+    "n": 2,
+    "c": [
+     "numero is None",
+     false
+    ],
+    "o": "Escribe un número: hola\nEso no es un número entero\nEscribe un número: 8\n",
+    "v": {
+     "numero": "8"
+    }
+   },
+   {
+    "n": 7,
+    "o": "Escribe un número: hola\nEso no es un número entero\nEscribe un número: 8\nTu número es 8\n",
+    "v": {
+     "numero": "8"
+    }
+   }
+  ],
+  "min": [
+   10,
+   15,
+   17,
+   20,
+   10,
+   38,
+   10
+  ]
+ },
+ {
+  "f": "Día 28",
+  "c": "Archivos",
+  "t": "Que tu programa recuerde",
+  "tema": "Leer y guardar archivos",
+  "nota": "El nivel 3 es opcional: muestra otra forma de guardar datos, llamada JSON.",
+  "meta": "Tus notas siguen ahí aunque cierres el programa.",
+  "rep": "Ejecuta examen.py. Después explica qué hace except con tus propias palabras.",
+  "idea": "Las variables se borran al cerrar el programa. Un archivo se queda guardado en tu computadora.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "\"w\" escribir",
+      "borra y empieza de nuevo"
+     ],
+     [
+      "notas.txt",
+      "en tu carpeta"
+     ]
+    ],
+    [
+     [
+      "\"a\" agregar",
+      "escribe al final"
+     ],
+     [
+      "notas.txt",
+      "conserva lo anterior"
+     ]
+    ],
+    [
+     [
+      "notas.txt",
+      "guardado"
+     ],
+     [
+      "leer",
+      "sin letra"
+     ],
+     [
+      "Terminal",
+      "muestra las líneas"
+     ]
+    ]
+   ]
+  },
+  "demo": "with open(\"notas.txt\", \"w\", encoding=\"utf-8\") as archivo:\n    archivo.write(\"Estudiar Python\\n\")\nwith open(\"notas.txt\", \"a\", encoding=\"utf-8\") as archivo:\n    archivo.write(\"Descansar\\n\")\nwith open(\"notas.txt\", encoding=\"utf-8\") as archivo:\n    for linea in archivo:\n        print(\"-\", linea.strip())\n",
+  "ent": [],
+  "notas": {
+   "1": "\"w\" crea el archivo. Si ya existía, borra lo que tenía.",
+   "2": "Escribe una línea. \\n significa salto de línea.",
+   "3": "\"a\" abre el archivo para agregar al final.",
+   "4": "Agrega otra línea sin borrar la primera.",
+   "5": "Sin letra, lo abre solo para leer.",
+   "6": "Toma una línea del archivo por vuelta.",
+   "7": "strip() quita el salto de línea del final."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Archivos externos I. Vídeo 37",
+    "id": "V87m9SltcI8",
+    "d": "15:36",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Archivos JSON en Python",
+    "id": "PK624PcZKUY",
+    "d": "9:23",
+    "c": "Argueta Lab"
+   }
+  ],
+  "doc": [
+   "Leer y escribir archivos",
+   "https://docs.python.org/es/3/tutorial/inputoutput.html#reading-and-writing-files"
+  ],
+  "cop": [
+   [
+    "notas.py",
+    "def agregar(texto):\n    with open(\"notas.txt\", \"a\", encoding=\"utf-8\") as archivo:\n        archivo.write(texto + \"\\n\")\n\n\ndef ver():\n    try:\n        with open(\"notas.txt\", encoding=\"utf-8\") as archivo:\n            for linea in archivo:\n                print(\"-\", linea.strip())\n    except FileNotFoundError:\n        print(\"Todavía no hay notas\")\n\n\nopcion = \"\"\nwhile opcion != \"3\":\n    opcion = input(\"1 agregar, 2 ver, 3 salir: \")\n    if opcion == \"1\":\n        agregar(input(\"Nota: \"))\n    elif opcion == \"2\":\n        ver()\n"
+   ]
+  ],
+  "cam": [
+   "Agrega 2 notas, cierra el programa, ejecútalo otra vez y elige ver. ¡Siguen ahí!",
+   "Abre notas.txt en VS Code y mira lo que guardó.",
+   "Agrega una opción para borrar todo, abriendo el archivo con \"w\"."
+  ],
+  "err": [
+   "FileNotFoundError: No such file or directory",
+   "El archivo no existe o está en otra carpeta. En VS Code, abre la carpeta python-curso completa con Archivo, Abrir carpeta."
+  ],
+  "ret": [
+   {
+    "a": "diario.py",
+    "q": "Pide cómo estuvo tu día y guárdalo con la fecha en diario.txt.",
+    "ej": "¿Cómo estuvo tu día? Aprendí archivos\nGuardado",
+    "p": "Escribe from datetime import date al inicio. date.today() da la fecha de hoy.",
+    "s": "from datetime import date\n\ntexto = input(\"¿Cómo estuvo tu día? \")\nwith open(\"diario.txt\", \"a\", encoding=\"utf-8\") as archivo:\n    archivo.write(f\"{date.today()}: {texto}\\n\")\nprint(\"Guardado\")\n"
+   },
+   {
+    "a": "cuenta_lineas.py",
+    "q": "Muestra cuántas líneas tiene diario.txt. Si no existe, avisa.",
+    "ej": "Tu diario tiene 1 líneas",
+    "p": "Suma 1 en cada vuelta del for y usa except FileNotFoundError.",
+    "s": "lineas = 0\ntry:\n    with open(\"diario.txt\", encoding=\"utf-8\") as archivo:\n        for linea in archivo:\n            lineas = lineas + 1\n    print(f\"Tu diario tiene {lineas} líneas\")\nexcept FileNotFoundError:\n    print(\"Todavía no existe tu diario\")\n"
+   },
+   {
+    "a": "gastos_json.py",
+    "q": "Opcional: guarda una lista de gastos en un archivo JSON y vuelve a leerla.",
+    "ej": "Guardados: 2\nPrimer gasto: pan",
+    "p": "Escribe import json. json.dump(gastos, archivo) guarda la lista completa y json.load(archivo) la lee.",
+    "s": "import json\n\ngastos = [{\"concepto\": \"pan\", \"monto\": 12}, {\"concepto\": \"agua\", \"monto\": 15}]\nwith open(\"gastos.json\", \"w\", encoding=\"utf-8\") as archivo:\n    json.dump(gastos, archivo)\n\nwith open(\"gastos.json\", encoding=\"utf-8\") as archivo:\n    leidos = json.load(archivo)\nprint(\"Guardados:\", len(leidos))\nprint(\"Primer gasto:\", leidos[0][\"concepto\"])\n"
+   }
+  ],
+  "quiz": [
+   "Un archivo tiene 5 líneas. Lo abres con \"w\" y escribes 1. ¿Cuántas quedan?",
+   "with open(\"lista.txt\", \"w\") as f:\n    f.write(\"nueva\\n\")",
+   [
+    "1",
+    "5",
+    "6"
+   ],
+   0,
+   "\"w\" borra todo antes de escribir. Para conservar lo anterior se usa \"a\"."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {},
+    "a": ""
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {},
+    "a": ""
+   },
+   {
+    "n": 1,
+    "o": "",
+    "v": {},
+    "a": "Estudiar Python\n"
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {},
+    "a": "Estudiar Python\n"
+   },
+   {
+    "n": 4,
+    "o": "",
+    "v": {},
+    "a": "Estudiar Python\n"
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {},
+    "a": "Estudiar Python\nDescansar\n"
+   },
+   {
+    "n": 5,
+    "o": "",
+    "v": {},
+    "a": "Estudiar Python\nDescansar\n"
+   },
+   {
+    "n": 6,
+    "o": "",
+    "v": {
+     "linea": "\"Estudiar Python⏎\""
+    },
+    "a": "Estudiar Python\nDescansar\n"
+   },
+   {
+    "n": 7,
+    "o": "- Estudiar Python\n",
+    "v": {
+     "linea": "\"Estudiar Python⏎\""
+    },
+    "a": "Estudiar Python\nDescansar\n"
+   },
+   {
+    "n": 6,
+    "o": "- Estudiar Python\n",
+    "v": {
+     "linea": "\"Descansar⏎\""
+    },
+    "a": "Estudiar Python\nDescansar\n"
+   },
+   {
+    "n": 7,
+    "o": "- Estudiar Python\n- Descansar\n",
+    "v": {
+     "linea": "\"Descansar⏎\""
+    },
+    "a": "Estudiar Python\nDescansar\n"
+   },
+   {
+    "n": 6,
+    "o": "- Estudiar Python\n- Descansar\n",
+    "v": {
+     "linea": "\"Descansar⏎\""
+    },
+    "a": "Estudiar Python\nDescansar\n"
+   },
+   {
+    "n": 5,
+    "o": "- Estudiar Python\n- Descansar\n",
+    "v": {
+     "linea": "\"Descansar⏎\""
+    },
+    "a": "Estudiar Python\nDescansar\n"
+   }
+  ],
+  "min": [
+   10,
+   15,
+   17,
+   20,
+   10,
+   38,
+   10
+  ]
+ },
+ {
+  "f": "Día 29",
+  "c": "Proyecto final",
+  "t": "Proyecto: analizador de contraseñas",
+  "tema": "Parte 1: las reglas",
+  "nota": "Prueba siempre con contraseñas inventadas, nunca con las tuyas.",
+  "meta": "Tu programa revisa una contraseña y le da puntos del 0 al 5.",
+  "rep": "Lee la función pedir_numero de calculadora_segura.py. Vas a escribir funciones con return todo el día.",
+  "idea": "Divide el problema en preguntas pequeñas. Cada pregunta es una función que responde True o False.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Contraseña",
+      "Sol2027"
+     ],
+     [
+      "5 preguntas",
+      "una función cada una"
+     ],
+     [
+      "Puntos",
+      "2 de 5"
+     ]
+    ]
+   ],
+   "lista": [
+    "¿Tiene 8 caracteres o más?",
+    "¿Tiene 14 o más?",
+    "¿Combina mayúsculas y minúsculas?",
+    "¿Tiene algún número?",
+    "¿Tiene algún símbolo?"
+   ],
+   "pie": "Dos de las cinco preguntas son sobre la longitud porque una contraseña larga es más difícil de adivinar."
+  },
+  "demo": "def tiene_numero(clave):\n    for letra in clave:\n        if letra.isdigit():\n            return True\n    return False\n\nprint(tiene_numero(\"Sol7\"))\nprint(tiene_numero(\"Sol\"))\n",
+  "ent": [],
+  "notas": {
+   "1": "Guarda la función.",
+   "2": "Toma una letra de la contraseña por vuelta.",
+   "3": "isdigit() pregunta si es un número.",
+   "4": "Encontró un número: responde True y termina.",
+   "5": "Revisó todas las letras y no encontró ninguno.",
+   "7": "Prueba con una que sí tiene número.",
+   "8": "Prueba con una que no tiene."
+  },
+  "vid": [
+   {
+    "t": "Curso Python. Métodos de cadenas. Vídeo 33",
+    "id": "zH0VsRuD2ok",
+    "d": "13:16",
+    "c": "Píldoras Informáticas"
+   }
+  ],
+  "vext": [],
+  "doc": [
+   "Métodos de textos",
+   "https://docs.python.org/es/3/library/stdtypes.html#string-methods"
+  ],
+  "crea": 1,
+  "carp": "python-curso/analizador-contrasenas",
+  "cop": [
+   [
+    "analizador.py",
+    "MINIMO = 8\n\n\ndef tiene_mayuscula(clave):\n    for letra in clave:\n        if letra.isupper():\n            return True\n    return False\n\n\ndef tiene_minuscula(clave):\n    for letra in clave:\n        if letra.islower():\n            return True\n    return False\n\n\ndef tiene_numero(clave):\n    for letra in clave:\n        if letra.isdigit():\n            return True\n    return False\n\n\ndef tiene_simbolo(clave):\n    for letra in clave:\n        if not letra.isalnum():\n            return True\n    return False\n\n\ndef calcular_puntos(clave):\n    puntos = 0\n    if len(clave) >= MINIMO:\n        puntos = puntos + 1\n    if len(clave) >= 14:\n        puntos = puntos + 1\n    if tiene_mayuscula(clave) and tiene_minuscula(clave):\n        puntos = puntos + 1\n    if tiene_numero(clave):\n        puntos = puntos + 1\n    if tiene_simbolo(clave):\n        puntos = puntos + 1\n    return puntos\n\n\nclave = input(\"Escribe una contraseña inventada: \")\nprint(f\"Puntos: {calcular_puntos(clave)} de 5\")\n"
+   ]
+  ],
+  "cam": [
+   "Escribe y prueba una función a la vez, no todo de golpe.",
+   "Prueba con: hola, Sol2027 y Tren-Verde-88-Lunes. Deben dar 0, 2 y 5 puntos.",
+   "Pide a alguien que invente una contraseña y prueben juntos."
+  ],
+  "err": [
+   "NameError: name 'tiene_numero' is not defined",
+   "Usaste la función antes de escribirla o el nombre no es igual. Las funciones van arriba."
+  ],
+  "ret": [
+   {
+    "a": "consejos (dentro de analizador.py)",
+    "q": "Agrega una función dar_consejos que devuelva una lista con lo que le falta a la contraseña.",
+    "ej": "Escribe una contraseña inventada: sol\nPuntos: 0 de 5\n- Usa 8 caracteres o más\n- Combina mayúsculas y minúsculas\n- Agrega un número\n- Agrega un símbolo",
+    "p": "Empieza con consejos = []. En cada if usa not y append.",
+    "s": "def dar_consejos(clave):\n    consejos = []\n    if len(clave) \u003c MINIMO:\n        consejos.append(\"Usa 8 caracteres o más\")\n    if not (tiene_mayuscula(clave) and tiene_minuscula(clave)):\n        consejos.append(\"Combina mayúsculas y minúsculas\")\n    if not tiene_numero(clave):\n        consejos.append(\"Agrega un número\")\n    if not tiene_simbolo(clave):\n        consejos.append(\"Agrega un símbolo\")\n    return consejos\n\n\nclave = input(\"Escribe una contraseña inventada: \")\nprint(f\"Puntos: {calcular_puntos(clave)} de 5\")\nfor consejo in dar_consejos(clave):\n    print(\"-\", consejo)\n",
+    "ar": "analizador.py (parte final)",
+    "n": "Pega esto en lugar de las últimas dos líneas de analizador.py."
+   }
+  ],
+  "quiz": [
+   "¿Qué muestra este programa?",
+   "print(\"a7\".isdigit(), \"7\".isdigit())",
+   [
+    "True True",
+    "False True",
+    "False False"
+   ],
+   1,
+   "isdigit() es True solo si todos los caracteres son números."
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {}
+   },
+   {
+    "n": 7,
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"S\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "letra.isdigit()",
+     false
+    ],
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"S\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"o\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "letra.isdigit()",
+     false
+    ],
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"o\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"l\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "letra.isdigit()",
+     false
+    ],
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"l\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"7\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "letra.isdigit()",
+     true
+    ],
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"7\""
+    }
+   },
+   {
+    "n": 4,
+    "r": "True",
+    "o": "",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol7\"",
+     "letra": "\"7\""
+    }
+   },
+   {
+    "n": 7,
+    "o": "True\n",
+    "v": {}
+   },
+   {
+    "n": 8,
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\"",
+     "letra": "\"S\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "letra.isdigit()",
+     false
+    ],
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\"",
+     "letra": "\"S\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\"",
+     "letra": "\"o\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "letra.isdigit()",
+     false
+    ],
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\"",
+     "letra": "\"o\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\"",
+     "letra": "\"l\""
+    }
+   },
+   {
+    "n": 3,
+    "c": [
+     "letra.isdigit()",
+     false
+    ],
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\"",
+     "letra": "\"l\""
+    }
+   },
+   {
+    "n": 2,
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\"",
+     "letra": "\"l\""
+    }
+   },
+   {
+    "n": 5,
+    "r": "False",
+    "o": "True\n",
+    "v": {},
+    "f": "tiene_numero",
+    "l": {
+     "clave": "\"Sol\"",
+     "letra": "\"l\""
+    }
+   },
+   {
+    "n": 8,
+    "o": "True\nFalse\n",
+    "v": {}
+   }
+  ],
+  "min": [
+   10,
+   15,
+   15,
+   20,
+   10,
+   40,
+   10
+  ]
+ },
+ {
+  "f": "Día 30",
+  "c": "GitHub",
+  "t": "Terminar y publicar",
+  "tema": "Parte 2: archivo de comunes y GitHub",
+  "nota": "No subas a GitHub contraseñas reales ni datos personales.",
+  "meta": "Tu primer proyecto de Python queda en tu portafolio.",
+  "np": {
+   "5": "Publica tu proyecto"
+  },
+  "rep": "Abre la carpeta analizador-contrasenas en VS Code con Archivo, Abrir carpeta. Ejecuta analizador.py para confirmar que lo de ayer funciona.",
+  "idea": "El programa vive en tu computadora. GitHub guarda una copia en internet que otras personas pueden ver.",
+  "dib": {
+   "k": "flujo",
+   "r": [
+    [
+     [
+      "Tu carpeta",
+      "3 archivos"
+     ],
+     [
+      "Subir",
+      "desde el navegador"
+     ],
+     [
+      "GitHub",
+      "tu portafolio"
+     ]
+    ]
+   ],
+   "lista": [
+    "analizador.py: el programa",
+    "comunes.txt: contraseñas muy usadas",
+    "README.md: explica tu proyecto"
+   ]
+  },
+  "demo": "puntos = 3\nniveles = [\"Muy débil\", \"Muy débil\", \"Débil\", \"Regular\", \"Buena\", \"Fuerte\"]\nnivel = niveles[puntos]\nbarra = \"#\" * puntos + \"-\" * (5 - puntos)\nprint(f\"[{barra}] {nivel}\")\n",
+  "ent": [],
+  "notas": {
+   "1": "Supón que la contraseña sacó 3 puntos.",
+   "2": "Hay un nivel para cada puntaje, del 0 al 5.",
+   "3": "Usa los puntos como posición de la lista.",
+   "4": "3 símbolos llenos y 2 vacíos.",
+   "5": "Muestra la barra y el nivel juntos."
+  },
+  "vid": [
+   {
+    "t": "Cómo subir un proyecto local a GitHub desde Visual Studio Code",
+    "id": "2hcjEB-Mn7M",
+    "d": "5:52",
+    "c": "Gabriel Coding"
+   }
+  ],
+  "vext": [
+   {
+    "t": "Subir un proyecto a GitHub con VS Code",
+    "id": "JB7YD7OKm5g",
+    "d": "3:13",
+    "c": "The Code City"
+   },
+   {
+    "t": "Instalar librerías de Python en VS Code con pip",
+    "id": "kDoNhSu-KGQ",
+    "d": "3:42",
+    "c": "divcode"
+   }
+  ],
+  "doc": [
+   "Agregar archivos a un repositorio",
+   "https://docs.github.com/es/repositories/working-with-files/managing-files/adding-a-file-to-a-repository"
+  ],
+  "carp": "python-curso/analizador-contrasenas",
+  "cop": [
+   [
+    "analizador.py",
+    "MINIMO = 8\n\n\ndef tiene_mayuscula(clave):\n    for letra in clave:\n        if letra.isupper():\n            return True\n    return False\n\n\ndef tiene_minuscula(clave):\n    for letra in clave:\n        if letra.islower():\n            return True\n    return False\n\n\ndef tiene_numero(clave):\n    for letra in clave:\n        if letra.isdigit():\n            return True\n    return False\n\n\ndef tiene_simbolo(clave):\n    for letra in clave:\n        if not letra.isalnum():\n            return True\n    return False\n\n\ndef es_comun(clave):\n    try:\n        with open(\"comunes.txt\", encoding=\"utf-8\") as archivo:\n            for linea in archivo:\n                if linea.strip() == clave.lower():\n                    return True\n    except FileNotFoundError:\n        print(\"Aviso: falta el archivo comunes.txt\")\n    return False\n\n\ndef calcular_puntos(clave):\n    if es_comun(clave):\n        return 0\n    puntos = 0\n    if len(clave) >= MINIMO:\n        puntos = puntos + 1\n    if len(clave) >= 14:\n        puntos = puntos + 1\n    if tiene_mayuscula(clave) and tiene_minuscula(clave):\n        puntos = puntos + 1\n    if tiene_numero(clave):\n        puntos = puntos + 1\n    if tiene_simbolo(clave):\n        puntos = puntos + 1\n    return puntos\n\n\ndef dar_consejos(clave):\n    consejos = []\n    if es_comun(clave):\n        consejos.append(\"Es muy común: elige otra\")\n    if len(clave) \u003c MINIMO:\n        consejos.append(\"Usa 8 caracteres o más\")\n    if not (tiene_mayuscula(clave) and tiene_minuscula(clave)):\n        consejos.append(\"Combina mayúsculas y minúsculas\")\n    if not tiene_numero(clave):\n        consejos.append(\"Agrega un número\")\n    if not tiene_simbolo(clave):\n        consejos.append(\"Agrega un símbolo\")\n    return consejos\n\n\nniveles = [\"Muy débil\", \"Muy débil\", \"Débil\", \"Regular\", \"Buena\", \"Fuerte\"]\nprint(\"Usa solo contraseñas inventadas. Presiona Enter sin escribir para salir.\")\nclave = input(\"Contraseña: \")\nwhile clave != \"\":\n    puntos = calcular_puntos(clave)\n    barra = \"#\" * puntos + \"-\" * (5 - puntos)\n    print(f\"[{barra}] {niveles[puntos]}\")\n    for consejo in dar_consejos(clave):\n        print(\"-\", consejo)\n    clave = input(\"Contraseña: \")\nprint(\"Hasta luego\")\n"
+   ],
+   [
+    "comunes.txt",
+    "123456\npassword\nqwerty\n111111\nabc123\ncontraseña\nhola123\n"
+   ],
+   [
+    "README.md",
+    "# Analizador de contraseñas\n\nPrograma en Python que revisa una contraseña y le da un nivel, de Muy débil a Fuerte.\n\n## Qué revisa\n\n- Si es larga (8 y 14 caracteres)\n- Si combina mayúsculas y minúsculas\n- Si tiene números y símbolos\n- Si está en una lista de contraseñas comunes\n\n## Cómo usarlo\n\n1. Instala Python 3.\n2. Abre la terminal en esta carpeta.\n3. Ejecuta: python analizador.py\n\n## Qué aprendí\n\nFunciones, ciclos, listas, archivos y manejo de errores.\n\nNota: es un proyecto para practicar. Úsalo solo con contraseñas inventadas.\n"
+   ]
+  ],
+  "cam": [
+   "Prueba 123456: debe salir Muy débil aunque tenga números.",
+   "Agrega 5 contraseñas más a comunes.txt, en minúsculas y una por línea.",
+   "Cambia el README con tus propias palabras."
+  ],
+  "err": [
+   "Aviso: falta el archivo comunes.txt",
+   "Los tres archivos deben estar en la misma carpeta, y esa carpeta debe ser la que abriste en VS Code."
+  ],
+  "ret": [],
+  "pub": [
+   "Entra a github.com e inicia sesión, o crea tu cuenta gratis.",
+   "Arriba a la derecha, haz clic en + y luego en New repository.",
+   "Escribe el nombre: analizador-contrasenas. Elige Public.",
+   "Haz clic en Create repository.",
+   "En la página nueva, haz clic en uploading an existing file.",
+   "Arrastra tus 3 archivos a la página.",
+   "Haz clic en Commit changes. Listo: copia la dirección de la página y compártela."
+  ],
+  "quiz": [
+   "Un reto final: ¿qué muestra este programa?",
+   "def f(lista):\n    total = 0\n    for n in lista:\n        if n > 2:\n            total = total + n\n    return total\n\nprint(f([1, 2, 3, 4]))",
+   [
+    "10",
+    "7",
+    "9"
+   ],
+   1,
+   "Solo suma los mayores que 2: 3 + 4 = 7. Si lo entendiste, ya sabes leer Python."
+  ],
+  "sig": [
+   [
+    "Aprende a instalar herramientas de otras personas con pip, dentro de un entorno virtual para no mezclar proyectos.",
+    "Entornos virtuales y paquetes",
+    "https://docs.python.org/es/3/tutorial/venv.html"
+   ],
+   [
+    "Resuelve ejercicios cortos para no perder práctica (en inglés).",
+    "Exercism",
+    "https://exercism.org/tracks/python"
+   ],
+   [
+    "Automatiza tareas de tu computadora con un libro gratuito en internet (en inglés).",
+    "Automate the Boring Stuff",
+    "https://automatetheboringstuff.com/"
+   ],
+   [
+    "Sigue con un curso universitario gratuito de Harvard (en inglés).",
+    "CS50P",
+    "https://cs50.harvard.edu/python/"
+   ]
+  ],
+  "pasos": [
+   {
+    "n": 1,
+    "o": "",
+    "v": {
+     "puntos": "3"
+    }
+   },
+   {
+    "n": 2,
+    "o": "",
+    "v": {
+     "puntos": "3",
+     "niveles": "['Muy débil', 'Muy débil', 'Débil', 'Regular', 'Buena', 'Fuerte']"
+    }
+   },
+   {
+    "n": 3,
+    "o": "",
+    "v": {
+     "puntos": "3",
+     "niveles": "['Muy débil', 'Muy débil', 'Débil', 'Regular', 'Buena', 'Fuerte']",
+     "nivel": "\"Regular\""
+    }
+   },
+   {
+    "n": 4,
+    "o": "",
+    "v": {
+     "puntos": "3",
+     "niveles": "['Muy débil', 'Muy débil', 'Débil', 'Regular', 'Buena', 'Fuerte']",
+     "nivel": "\"Regular\"",
+     "barra": "\"###--\""
+    }
+   },
+   {
+    "n": 5,
+    "o": "[###--] Regular\n",
+    "v": {
+     "puntos": "3",
+     "niveles": "['Muy débil', 'Muy débil', 'Débil', 'Regular', 'Buena', 'Fuerte']",
+     "nivel": "\"Regular\"",
+     "barra": "\"###--\""
+    }
+   }
+  ],
+  "min": [
+   10,
+   10,
+   8,
+   42,
+   10,
+   30,
+   10
+  ]
+ }
+]</script>
+<script>{
+const D=JSON.parse(document.getElementById('datos').textContent),$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MOD=[['Primeros','pasos'],['Decidir'],['Repetir'],['Guardar','datos'],['Organizar','y publicar']],POR=6,N=D.length;
+const PASOS=['Repaso','La idea del día','Video','Copia y cambia','Descanso','Reto','Cierre'];
+const nom=(d,p)=>d.np&&d.np[p]||PASOS[p];
+let est={h:{},u:0},dia=0,mod=0,paso=0,rel={d:-1,p:0,left:0,end:0};
+const lee=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+est=lee('py30',est);rel=lee('py30r',rel);
+const hecho=(d,p)=>!!est.h[d+'-'+p],lista=d=>PASOS.every((_,p)=>hecho(d,p));
+
+/* código con color */
+const KW=/^(def|return|if|elif|else|while|for|in|and|or|not|True|False|None|try|except|with|as|from|import|is|break|continue|pass)$/;
+const pinta=s=>s.replace(/(#.*)|(f?"(?:[^"\\\n]|\\.)*"|f?'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_áéíóúñ]\w*)|([\s\S])/g,(m,c,t,n,w)=>c?`<span class="cm">${E(c)}</span>`:t?`<span class="st">${E(t)}</span>`:n?`<span class="nu">${n}</span>`:w?(KW.test(w)?`<span class="kw">${w}</span>`:w):E(m));
+const codigo=(n,s)=>`<div class="co"><div class="cb"><code>${E(n)}</code><button data-copia>Copiar</button></div><pre><code>${/\.(txt|md)$/.test(n)?E(s):pinta(s)}</code></pre></div>`;
+
+/* mapa: la serpiente. En pantallas chicas muestra un módulo a la vez */
+function mapa(){
+ const s=$('mapa'),W=s.clientWidth||700,chico=W<620,G=W>=760?118:0,w=W-G,n=chico?3:6,ini=chico?mod*POR:0,V=D.slice(ini,chico?ini+POR:N),L=V.length,Q=chico?96:84,R=Q/2,m=70,g=(w-2*m)/(n-1),H=Math.ceil(L/n)*Q+4;s.style.height=H+'px';s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ $('mods').innerHTML=chico?MOD.map((t,i)=>`<button data-m="${i}" aria-pressed="${i===mod}" aria-label="Módulo ${i+1}: ${t.join(' ')}">${i+1}</button>`).join('')+`<p>Módulo ${mod+1}: ${MOD[mod].join(' ')}</p>`:'';
+ const pt=V.map((_,i)=>{const r=i/n|0,c=i%n;return[m+g*(r%2?n-1-c:c),30+r*Q,r]}),va=i=>lista(ini+i);
+ const tr=i=>{const[a,b,r]=pt[i-1],[c,d,q]=pt[i];return r===q?`M${a} ${b}L${c} ${d}`:`M${a} ${b}A${R} ${R} 0 0 ${r%2?0:1} ${c} ${d}`};
+ let h=G?MOD.map((t,r)=>`<text y="${30+r*Q+(t[1]?-3:5)}" font-size="15" font-weight="800" fill="#ffd43b">${t.map((x,k)=>`<tspan x="0" dy="${k?18:0}">${x}</tspan>`).join('')}</text>`).join(''):'';h+=`<g transform="translate(${G} 0)">`;
+ for(let i=1;i<L;i++)h+=`<path d="${tr(i)}" fill="none" stroke="#1b3f5c" stroke-width="46" stroke-linecap="round"/>`;
+ for(let i=1;i<L;i++)h+=`<path d="${tr(i)}" fill="none" stroke="${va(i-1)?'#ffd43b':'#6fa3cb'}" stroke-width="38" stroke-linecap="${va(i-1)?'butt':'round'}"/>`;
+ const[x,y,r]=pt[L-1],k=r%2?-1:1;
+ h+=`<g transform="translate(${x} ${y}) scale(${k} 1)"><path d="M44 2h14l8-6M58 2l8 6" stroke="#ff7a66" stroke-width="3" fill="none"/><ellipse cx="14" rx="36" ry="27" fill="${va(L-1)?'#ffd43b':'#6fa3cb'}" stroke="#1b3f5c" stroke-width="4"/><circle cx="32" cy="-9" r="6" fill="#fff"/><circle cx="34" cy="-9" r="3" fill="#17232e"/></g>`;
+ V.forEach((d,i)=>{const[x,y,r]=pt[i],fin=(i+1)%n===0&&i<L-1,a=fin?(r%2?'start':'end'):'middle',tx=fin?x+(r%2?28-R:R-28):x,j=ini+i,on=j===dia,ok=va(i);
+ h+=`<a href="#dia-${j+1}" aria-label="${d.f}: ${E(d.t)}${ok?', terminada':''}"><circle cx="${x}" cy="${y}" r="23" fill="${on?'#fff':ok?'#ffd43b':'#dcebf6'}" stroke="${on?'#ffd43b':'#1b3f5c'}" stroke-width="${on?5:2}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#17232e">${j+1}</text><text x="${tx}" y="${y+43}" text-anchor="${a}" font-size="14" font-weight="${on?800:600}" fill="#fff">${E(d.c)}</text></a>`});
+ s.innerHTML=h+'</g>';$('av').textContent=`${D.filter((_,i)=>lista(i)).length} de ${N} clases`}
+$('mods').onclick=e=>{const b=e.target.closest('button');if(b){mod=+b.dataset.m;mapa();$('mods').children[mod].focus()}};
+
+/* dibujos */
+const fl=r=>`<div class="fl">${r.map(([a,b])=>`<div><b>${E(a)}</b><small>${E(b)}</small></div>`).join('<i>→</i>')}</div>`;
+function dibujo(b){let h='';
+ if(b.k==='flujo')h=b.r.map(fl).join('');
+ if(b.k==='decide')h=b.r.map(([c,r],i)=>`<div class="fl"><div><b>¿${E(c)}?</b></div><i>→</i><span class="si">Sí</span><i>→</i><div>${E(r)}</div></div><p class="no">↓ No</p>`).join('')+`<div class="fl"><div><b>else</b></div><i>→</i><div>${E(b.e)}</div></div>`;
+ if(b.k==='logica'){const S='<td class="si">Sí</td>',N='<td class="no">No</td>';h=`<table><tr><th>¿Es mayor de edad?</th><th>¿Tiene boleto?</th><th>and</th><th>or</th></tr><tr>${S+S+S+S}</tr><tr>${S+N+N+S}</tr><tr>${N+S+N+S}</tr><tr>${N+N+N+N}</tr></table><div class="fl"><div><b>not True</b></div><i>→</i><div>False</div></div>`}
+ if(b.k==='ciclo')h=`<div class="fl"><div><b>¿${E(b.c)}?</b></div><i>→</i><span class="si">Sí</span><i>→</i><div>${E(b.h)}</div><i>↺</i><span>vuelve a la pregunta</span></div><div class="fl"><div><b>¿${E(b.c)}?</b></div><i>→</i><span class="no">No</span><i>→</i><div>${E(b.s)}</div></div>`;
+ if(b.k==='cajas')h=`<b>${E(b.tt)}</b><div class="caj">${b.r.map((x,i)=>`<div class="caja">${E(x)}${b.idx?`<small>posición ${i}</small>`:''}</div>`).join('')}${b.x?`<div class="caja x">${b.x}<small>no entra</small></div>`:''}</div>`;
+ if(b.k==='pares')h=`<b>${E(b.tt)}</b><div class="par"><div>${E((b.h||['Clave'])[0])}</div><div><b>${E((b.h||['','Valor'])[1])}</b></div>${b.r.map(([a,c])=>`<div>${E(a)}</div><div>${E(c)}</div>`).join('')}</div>`;
+ if(b.k==='intenta')h=`<div class="fl"><div><b>try</b><small>${E(b.a)}</small></div><i>→</i><span class="si">Funcionó</span><i>→</i><div>${E(b.ok)}</div></div><div class="fl"><div><b>try</b><small>${E(b.a)}</small></div><i>→</i><span class="no">Falló</span><i>→</i><div><b>except</b><small>${E(b.no)}</small></div></div>`;
+ if(b.lista)h+=`<ul class="li">${b.lista.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;if(b.pie)h+=`<p>${E(b.pie)}</p>`;return`<div class="dib">${h}</div>`}
+
+/* programa paso a paso */
+let ti=0;
+function traza(){const d=D[dia],T=d.pasos,s=T[ti],a=T[ti-1]||{},caja=(o,p={})=>Object.entries(o||{}).map(([k,v])=>`<div class="${p[k]!==v?'n':''}"><span>${E(k)}</span><span>${E(v)}</span></div>`).join('');
+ $('tcod').innerHTML=d.demo.replace(/\n$/,'').split('\n').map((l,i)=>`<div class="${i+1===s.n?'on':''}"><u>${i+1}</u>${pinta(l)||' '}</div>`).join('');
+ $('tvar').innerHTML=caja(s.v,a.v)||'Todavía no hay ninguna';$('tfun').innerHTML=s.f?`<h5>Dentro de la función ${E(s.f)}</h5><div class="va">${caja(s.l,a.f===s.f?a.l:{})}</div>`:'';
+ $('tarc').innerHTML=s.a!=null?`<h5>Contenido de notas.txt</h5><pre class="sa">${E(s.a)||'(vacío)'}</pre>`:'';$('tsal').textContent=s.o||'(nada todavía)';
+ $('texp').innerHTML=`<b>Línea ${s.n}.</b> ${E(d.notas[s.n])}${s.c?` <br><code>${E(s.c[0])}</code> da <b class="${s.c[1]?'si':'no'}">${s.c[1]?'True':'False'}</b>`:''}${s.r!=null?`<br>Devuelve <b><code>${E(s.r)}</code></b>`:''}`;
+ $('tn').value=ti;$('tq').textContent=`${ti+1} de ${T.length}`;$('ta').disabled=!ti;$('ts').disabled=ti===T.length-1}
+
+const video=(x,e)=>`<a class="${e?'e':''}" href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener"><svg viewBox="0 0 76 52" aria-hidden="true"><rect width="76" height="52" rx="8" fill="${e?'#6f8596':'#ffd43b'}"/><path d="M30 15l20 11-20 11z" fill="${e?'#fff':'#17232e'}"/></svg><span><b>${E(x.t)}</b>${E(x.c)}, ${x.d} min</span></a>`;
+const lis=a=>`<ol class="li">${a.map(([t,l,u])=>`<li>${E(t)}${u?` <a href="${u}" target="_blank" rel="noopener">${E(l)}</a>`:''}</li>`).join('')}</ol>`;
+const ia=d=>`<details class="ia"><summary>¿Vas a usar una IA? Pídele una pista, no la solución</summary><p>Copia este mensaje y pega tu código al final. Úsalo después de intentarlo por tu cuenta.</p>${codigo('mensaje.txt',`Estoy aprendiendo Python desde cero y voy en el día ${dia+1} de ${N}: ${d.tema}. No me des la solución ni código corregido. Dime en qué línea debo fijarme y hazme una pregunta que me ayude a descubrir el error. Este es mi código:`)}</details>`;
+const cont=[
+ d=>`<p>${E(d.rep)}</p>${d.prep?lis(d.prep):''}${d.repv?`<div class="vid"><h4>Si prefieres verlo en video</h4>${d.repv.map(x=>video(x,1)).join('')}</div>`:''}`,
+ d=>`<p>${E(d.idea)}</p>${dibujo(d.dib)}<div class="tz"><h4>Mira cómo trabaja Python, línea por línea</h4><div class="tg"><div class="tc" id="tcod"></div><div class="te"><div><h5>Variables guardadas</h5><div class="va" id="tvar"></div></div><div id="tfun"></div><div id="tarc"></div><div><h5>Terminal</h5><pre class="sa" id="tsal"></pre></div></div></div><p class="ex" id="texp" aria-live="polite"></p><div class="ct"><button id="ta">Anterior</button><button id="ts" class="p">Siguiente</button><input id="tn" type="range" min="0" max="${d.pasos.length-1}" aria-label="Paso del programa"><span id="tq"></span></div></div>`,
+ d=>`<p>Ve el video con VS Code abierto. Pausa cuando no entiendas algo y repite esa parte. No necesitas tomar notas de todo.</p><div class="vid">${d.vid.map(x=>video(x)).join('')}</div>${d.vext.length?`<div class="vid"><h4>Extra, solo si quieres más</h4>${d.vext.map(x=>video(x,1)).join('')}</div>`:''}`,
+ d=>`<ol class="li">${d.crea?'<li>Dentro de <code>python-curso</code>, crea una carpeta nueva llamada <code>analizador-contrasenas</code>.</li>':''}<li>En VS Code, ve a <b>File</b> (Archivo), <b>Open Folder</b> (Abrir carpeta) y abre <code>${d.carp?'analizador-contrasenas':'python-curso'}</code>.</li><li>Crea ${d.cop.length>1?'o reemplaza estos archivos':'el archivo <code>'+E(d.cop[0][0])+'</code>'}${d.carp?' en esa carpeta':''}.</li><li>Escribe el código a mano si puedes: se aprende más que pegándolo.</li><li>Guarda con <b>Ctrl + S</b> y ejecuta con <b>▶</b>.</li></ol>${d.cop.map(([a,s])=>codigo((d.carp||'python-curso')+'/'+a,s)).join('')}<div><h4>Ahora cámbialo</h4><ol class="li">${d.cam.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div><div class="er"><h4>Si te sale este error</h4><code>${E(d.err[0])}</code><p>${E(d.err[1])}</p></div>`,
+ ()=>`<p>Levántate, toma agua y aleja la vista de la pantalla.</p>`,
+ d=>d.pub?`<p>Sube tu proyecto a GitHub desde el navegador, sin instalar nada. Los nombres de los botones pueden cambiar un poco.</p><ol class="li">${d.pub.map(x=>`<li>${E(x)}</li>`).join('')}</ol>`:`<p>Intenta cada reto sin ver la solución. Si llevas 10 minutos sin avanzar, abre la pista.</p>${d.ret.map((r,i)=>`<div class="rt"><h4>${d.ret.length>1?`Nivel ${i+1}: `:''}${E(r.a)}</h4><p>${E(r.q)}</p>${r.c?codigo('python-curso/'+r.a,r.c):''}<div><b>Debe verse así:</b><pre class="sa">${E(r.ej)}</pre></div><details><summary>Ver pista</summary><p>${E(r.p)}</p></details><details><summary>Ver solución</summary>${r.n?`<p>${E(r.n)}</p>`:''}${codigo(r.ar||'python-curso/'+r.a,r.s)}</details></div>`).join('')}${ia(d)}`,
+ d=>`<div class="rt"><h4>${E(d.quiz[0])}</h4>${codigo('Sin ejecutarlo',d.quiz[1])}<div class="op">${d.quiz[2].map((o,i)=>`<button data-op="${i}">${E(o)}</button>`).join('')}</div><p id="qr" role="status"></p></div><p>En tu cuaderno escribe dos cosas: algo que ya entiendes y una duda.${dia<N-1?' Empieza la siguiente clase tratando de resolver esa duda.':''}</p>${d.sig?`<div><h4>Qué sigue</h4>${lis(d.sig)}</div>`:''}`];
+
+function clase(){const d=D[dia];mod=dia/POR|0;ti=0;let t=0;const hm=m=>`${m/60|0}:${String(m%60).padStart(2,'0')}`;
+ $('clase').innerHTML=`<p class="fe">${d.f}. Módulo ${mod+1}: ${MOD[mod].join(' ')}</p><h2>${E(d.t)}</h2><p class="meta"><b>${E(d.tema)}.</b> ${E(d.meta)}</p>${d.nota?`<p class="nota">${E(d.nota)}</p>`:''}
+ <div class="nec"><p><b>VS Code</b>Para escribir y ejecutar.</p><p><b><a href="https://pythontutor.com/visualize.html" target="_blank" rel="noopener">Python Tutor</a></b>Pega tu código y míralo avanzar paso a paso.</p><p><b><a href="${d.doc[1]}" target="_blank" rel="noopener">${E(d.doc[0])}</a></b>Página oficial, para consultar.</p><p><b>Cuaderno</b>Para dibujar y anotar dudas.</p></div>`
+ +PASOS.map((n,p)=>{const a=t;t+=d.min[p];return`<section class="paso" id="p${p}"><div class="ph"><div class="ti"><b>${d.min[p]} min</b>${hm(a)} a ${hm(t)}</div><div><h3>${E(nom(d,p))}</h3></div><label class="ok"><input type="checkbox" id="c${p}" ${hecho(dia,p)?'checked':''}>Hecho</label></div><div class="pc">${cont[p](d)}</div></section>`}).join('')
+ +`<div class="nav">${dia?`<a class="btn" href="#dia-${dia}">Clase anterior</a>`:'<span></span>'}${dia<N-1?`<a class="btn" href="#dia-${dia+2}">Clase siguiente</a>`:''}</div>`;
+ traza();paso=PASOS.findIndex((_,p)=>!hecho(dia,p));if(paso<0)paso=6;if(rel.d===dia)paso=rel.p;else nuevo();mapa();reloj()}
+
+/* temporizador */
+const nuevo=()=>{rel={d:dia,p:paso,left:D[dia].min[paso]*60,end:0};pon('py30r',rel)},queda=()=>rel.end?Math.max(0,Math.round((rel.end-Date.now())/1000)):rel.left;
+function reloj(){const q=queda(),M=D[dia].min;if(rel.end&&!q){rel.end=0;rel.left=0;pon('py30r',rel)}
+ $('rt').textContent=`${q/60|0}:${String(q%60).padStart(2,'0')}`;$('rn').textContent=q?nom(D[dia],paso):`${nom(D[dia],paso)}: se cumplió el tiempo. Sigue un poco más o pasa al siguiente.`;
+ $('rp').textContent=rel.end?'Pausar':q&&q<M[paso]*60?'Continuar':'Empezar';$('rp').disabled=!q;
+ const b=$('seg');if(b.children.length!==7)b.innerHTML='<i><b></b></i>'.repeat(7);[...b.children].forEach((e,p)=>{e.style.flex=M[p];e.firstChild.style.width=hecho(dia,p)?'100%':p===paso?100-100*q/(M[p]*60)+'%':0});
+ PASOS.forEach((_,p)=>$('p'+p)?.classList.toggle('act',p===paso))}
+setInterval(()=>rel.end&&reloj(),500);
+$('rp').onclick=()=>{if(rel.end){rel.left=queda();rel.end=0}else rel.end=Date.now()+rel.left*1000;pon('py30r',rel);reloj()};
+$('rs').onclick=()=>{const c=!!rel.end;marca(paso,true);const s=PASOS.findIndex((_,p)=>!hecho(dia,p));if(s<0){rel.end=0;rel.left=0;reloj();$('rn').textContent='¡Terminaste la clase de hoy!';return}paso=s;nuevo();if(c){rel.end=Date.now()+rel.left*1000;pon('py30r',rel)}reloj();$('p'+s).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+/* avance */
+function marca(p,v){if(v)est.h[dia+'-'+p]=1;else delete est.h[dia+'-'+p];est.u=Date.now();$('c'+p).checked=v;pon('py30',est);mapa();reloj()}
+
+const C=$('clase');
+C.onchange=e=>{if(/^c\d$/.test(e.target.id))marca(+e.target.id[1],e.target.checked)};
+C.oninput=e=>{if(e.target.id==='tn'){ti=+e.target.value;traza()}};
+C.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='ta'&&ti){ti--;traza()}if(b.id==='ts'&&ti<D[dia].pasos.length-1){ti++;traza()}
+ if('copia'in b.dataset){const s=b.closest('.co').querySelector('pre');try{await navigator.clipboard.writeText(s.textContent);b.textContent='Copiado'}catch{getSelection().selectAllChildren(s);b.textContent='Presiona Ctrl + C'}setTimeout(()=>b.textContent='Copiar',2500)}
+ if(b.dataset.op){const q=D[dia].quiz,ok=+b.dataset.op===q[3];b.className=ok?'b':'m';$('qr').innerHTML=ok?`<b class="si">Correcto.</b> ${E(q[4])}`:'<b class="no">Todavía no.</b> Sigue el código línea por línea e intenta otra vez.'}};
+const ruta=v=>{const m=/^#dia-(\d+)$/.exec(location.hash),n=m?+m[1]-1:Math.max(0,D.findIndex((_,i)=>!lista(i)));dia=D[n]?n:0;clase();if(v)$('clase').scrollIntoView()};
+addEventListener('hashchange',()=>ruta(1));ruta();
+let an=0;const ro=new ResizeObserver(()=>{const w=$('mapa').clientWidth;if(w!==an){an=w;mapa()}});ro.observe($('mapa'));
+}</script></body></html>
